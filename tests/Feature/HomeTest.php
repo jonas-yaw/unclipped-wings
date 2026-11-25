@@ -3,10 +3,17 @@
 use Database\Seeders\SettingSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('renders the placeholder home page', function () {
+it('renders the home page with the latest three published stories', function () {
+    $this->seed();
+
     $this->get(route('home'))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('site/home'));
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('site/home')
+            ->has('focusCards', 4)
+            ->has('stories', 3)
+            ->has('stories.0', fn (Assert $story) => $story->hasAll(['title', 'slug', 'excerpt', 'tint']))
+            ->where('content.hero.heading', 'Every *individual* deserves to be heard.'));
 });
 
 it('does not allow public registration', function () {

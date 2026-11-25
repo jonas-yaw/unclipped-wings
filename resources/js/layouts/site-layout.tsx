@@ -4,6 +4,7 @@ import Footer from '@/components/site/footer';
 
 type Props = {
     title?: string;
+    description?: string;
     /** Page header or hero (contains the Nav); rendered before <main>. */
     header?: ReactNode;
     showCta?: boolean;
@@ -12,6 +13,7 @@ type Props = {
 
 export default function SiteLayout({
     title,
+    description,
     header,
     showCta = true,
     children,
@@ -24,7 +26,7 @@ export default function SiteLayout({
                 <meta
                     head-key="description"
                     name="description"
-                    content={site.footer.description}
+                    content={description ?? site.footer.description}
                 />
             </Head>
             <a
