@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="position: relative; overflow: hidden; background: #FAF7F2; font-family: Poppins, system-ui, sans-serif; color: #064054;">
+  <div style="position: relative;">
+    <dc-import name="Nav" active="{{active}}" hint-size="100%,108px"></dc-import>
+  </div>
+  <div style="position: relative; max-width: 860px; margin: 0 auto; padding: 88px 24px 120px; box-sizing: border-box; text-align: center;">
+    <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 80px; line-height: 1.04; letter-spacing: -0.02em;">{{title}}</h1>
+    <sc-if value="{{intro}}" hint-placeholder-val="{{false}}">
+      <p style="margin: 28px auto 0; max-width: 660px; font-size: 19px; line-height: 1.7; color: #4E6670;">{{intro}}</p>
+    </sc-if>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"About us"},"intro":{"editor":"text","default":""},"active":{"editor":"enum","options":["home","about","focus","programs","stories","contact"],"default":"about"},"$preview":{"width":1440,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { title: this.props.title ?? 'About us', intro: this.props.intro ?? '', active: this.props.active ?? 'about' };
+  }
+}
+</script>
+</body>
+</html>

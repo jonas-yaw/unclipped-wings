@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Main" style="font-family: Poppins, system-ui, sans-serif; color: #064054; max-width: 1240px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;">
+  <a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px;">
+    <img src="/_blob/3a96c78d714cfd2ec88ad8ad7bebdf33" alt="Unclipped Wings" style="display: block; height: 60px; width: auto;">
+  </a>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px;">
+    <sc-for list="{{links}}" as="l" hint-placeholder-count="5">
+      <sc-if value="{{l.active}}" hint-placeholder-val="{{false}}">
+        <a href="{{l.href}}" aria-current="page" style="font-size: 15px; font-weight: 600; color: #064054; text-decoration: none; padding: 12px 0; border-bottom: 2px solid #4A7262;">{{l.label}}</a>
+      </sc-if>
+      <sc-if value="{{l.idle}}" hint-placeholder-val="{{true}}">
+        <a href="{{l.href}}" style="font-size: 15px; font-weight: 500; color: #4E6670; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent;">{{l.label}}</a>
+      </sc-if>
+    </sc-for>
+  </div>
+  <a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 999px; background: #4A7262; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none;">Contact us</a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","focus","programs","stories","contact"],"default":"home"},"$preview":{"width":1440,"height":96}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const links = [
+      { id: 'home', label: 'Home', href: 'Main.dc.html' },
+      { id: 'about', label: 'About', href: 'About.dc.html' },
+      { id: 'focus', label: 'Our Focus', href: 'Focus.dc.html' },
+      { id: 'programs', label: 'Programmes', href: 'Programs.dc.html' },
+      { id: 'stories', label: 'Stories', href: 'Stories.dc.html' }
+    ].map((l) => ({ ...l, active: l.id === active, idle: l.id !== active }));
+    return { links };
+  }
+}
+</script>
+</body>
+</html>

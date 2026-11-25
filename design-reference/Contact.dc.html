@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unclipped Wings — Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#4A7262}a:hover{color:#064054}
+.uw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.uw-field{width:100%;box-sizing:border-box;min-height:56px;padding:0 18px;border:1px solid #7F8F96;border-radius:12px;font:inherit;font-size:15px;color:#064054;background:#FFFFFF}
+.uw-field::placeholder{color:#6B7C83}
+.uw-field:focus{outline:2px solid #4A7262;outline-offset:1px;border-color:#4A7262}
+textarea.uw-field{padding:16px 18px;min-height:180px;resize:vertical}
+</style>
+</helmet>
+<main style="font-family: Poppins, system-ui, sans-serif; color: #064054; background: #FAF7F2;">
+  <dc-import name="PageHeader" title="Contact us" active="contact" hint-size="100%,440px"></dc-import>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 96px; padding: 72px 80px; box-sizing: border-box; border-radius: 32px; background: #FFFFFF;">
+
+      <div style="flex: 1 1 340px; min-width: 0;">
+        <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.15;">Need more information?<br>Get in touch with us</h2>
+        <div style="display: flex; flex-direction: column; gap: 28px; margin-top: 44px;">
+          <a href="tel:+233542939444" style="display: flex; align-items: center; gap: 18px; color: #064054; text-decoration: none;">
+            <span style="width: 56px; height: 56px; border-radius: 999px; background: #E4ECE7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">Phone number</span><span style="font-size: 16px; color: #4E6670;">+233 54 2939444</span></span>
+          </a>
+          <a href="mailto:info@unclippedwings.com" style="display: flex; align-items: center; gap: 18px; color: #064054; text-decoration: none;">
+            <span style="width: 56px; height: 56px; border-radius: 999px; background: #E8D9D3; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">Email</span><span style="font-size: 16px; color: #4E6670;">info@unclippedwings.com</span></span>
+          </a>
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <span style="width: 56px; height: 56px; border-radius: 999px; background: #E3D3BC; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">Address</span><span style="font-size: 16px; color: #4E6670;">Accra, Ghana</span></span>
+          </div>
+        </div>
+      </div>
+
+      <form style="flex: 1.3 1 420px; min-width: 0;">
+        <h2 style="margin: 0 0 32px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.15;">Send a message</h2>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+            <label><span class="uw-sr">First name</span><input class="uw-field" type="text" name="first-name" autocomplete="given-name" placeholder="First name"></label>
+            <label><span class="uw-sr">Last name</span><input class="uw-field" type="text" name="last-name" autocomplete="family-name" placeholder="Last name"></label>
+          </div>
+          <label><span class="uw-sr">Email or phone number</span><input class="uw-field" type="text" name="contact" autocomplete="email" placeholder="Email or phone number"></label>
+          <label><span class="uw-sr">Message</span><textarea class="uw-field" name="message" placeholder="Write your message"></textarea></label>
+          <button type="submit" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 8px; padding: 0 30px; border: 0; border-radius: 999px; background: #4A7262; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;">Send message <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div style="padding-top: 140px;">
+    <dc-import name="Footer" show-cta="{{no}}" hint-size="100%,500px"></dc-import>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1850}}'>
+class Component extends DCLogic {
+  renderVals() { return { no: false }; }
+}
+</script>
+</body>
+</html>

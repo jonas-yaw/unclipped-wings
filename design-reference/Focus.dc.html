@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unclipped Wings — Our focus</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#4A7262}a:hover{color:#064054}
+</style>
+</helmet>
+<main style="font-family: Poppins, system-ui, sans-serif; color: #064054; background: #FAF7F2;">
+  <dc-import name="PageHeader" title="Our focus" intro="A community initiative supporting individuals navigating postpartum transitions, emotional challenges, family difficulties, isolation and other significant life circumstances." active="focus" hint-size="100%,520px"></dc-import>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 72px;">
+    <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 18px; line-height: 1.75; color: #4E6670;">
+      <p style="margin: 0; font-size: 22px; line-height: 1.6; color: #064054;">We recognise that these experiences can affect anyone, regardless of gender, age or background. Through education, advocacy, mentorship and community-based support, we aim to create safe and compassionate spaces where individuals feel heard, understood, valued and empowered.</p>
+    </div>
+    <img src="/_blob/0660b8257d9e24fd649b05c29f008acf" alt="Three women of different generations smiling together" style="flex: 1 1 400px; min-width: 0; display: block; height: 440px; border-radius: 40px; object-fit: cover; object-position: 50% 35%; background: #E8D9D3;">
+  </section>
+
+  <section style="position: relative; margin-top: 140px; background: #E4ECE7; padding: 160px 24px 170px; box-sizing: border-box;">
+    <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" style="position: absolute; left: 0; top: -1px; display: block; width: 100%; height: 90px;"><path d="M0 0 H1440 C1080 90 360 90 0 0 Z" fill="#FAF7F2"></path></svg>
+    <svg aria-hidden="true" viewBox="0 0 1440 48" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px; display: block; width: 100%; height: 48px;"><path d="M0 48 Q720 -48 1440 48 Z" fill="#FAF7F2"></path></svg>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 72px; margin-bottom: 56px;">
+      <h2 style="flex: 1 1 420px; margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em;">Where we focus</h2>
+      <p style="flex: 1 1 420px; margin: 0; max-width: 520px; font-size: 17px; line-height: 1.75; color: #4E6670;">Our focus is on promoting mental and emotional wellbeing, strengthening families and support networks, addressing social isolation, and helping individuals rediscover their confidence, resilience and sense of purpose.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+      <sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+        <article style="clip-path: {{a.clip}}; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px; height: 440px; padding: 80px 28px 60px; box-sizing: border-box; border-radius: 0 0 220px 220px; background: {{a.bg}};">
+          <span style="width: 56px; height: 56px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.icon}}"></path></svg>
+          </span>
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15;">{{a.title}}</h2>
+        </article>
+      </sc-for>
+    </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box;">
+    <div style="max-width: 860px; margin: 0 auto; text-align: center;">
+      <p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1.25; color: #064054;">We believe no one should have to navigate life’s most challenging moments alone.</p>
+      <p style="margin: 28px auto 0; max-width: 680px; font-size: 18px; line-height: 1.75; color: #4E6670;">At Unclipped Wings, we are committed to fostering connection, restoring hope and reminding every individual that support, dignity and compassion are deserved by all.</p>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 40px 48px; border-radius: 28px; background: #FFFFFF; border: 1px solid #E3D3BC;">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>
+      <p style="flex: 1 1 400px; margin: 0; font-size: 17px; line-height: 1.6;">If you or someone you love is in immediate danger, call <strong>[emergency number]</strong>.</p>
+    </div>
+  </section>
+
+  <div style="padding-top: 140px;">
+    <dc-import name="Footer" hint-size="100%,900px"></dc-import>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curve = (i, n, gap, H, a, b) => { const W = 1240, w = (W - (n - 1) * gap) / n, x0 = i * (w + gap) / W, x1 = x0 + w / W, pts = [], f = (X) => 1 - Math.pow(2 * X - 1, 2); for (let k = 0; k <= 12; k++) { const t = k / 12, X = x0 + t * (x1 - x0); pts.push((t * 100).toFixed(2) + '% ' + (a * f(X) / H * 100).toFixed(2) + '%'); } for (let k = 12; k >= 0; k--) { const t = k / 12, X = x0 + t * (x1 - x0); pts.push((t * 100).toFixed(2) + '% ' + ((H - b * f(X)) / H * 100).toFixed(2) + '%'); } return 'polygon(' + pts.join(', ') + ')'; };
+    return {
+      areas: [
+        { title: 'Mental and emotional wellbeing', bg: '#E8D9D3', icon: 'M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z' },
+        { title: 'Families and support networks', bg: '#FFFFFF', icon: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+        { title: 'Addressing social isolation', bg: '#D6E0E8', icon: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3A6 6 0 0 1 22 20' },
+        { title: 'Confidence, resilience and purpose', bg: '#E3D3BC', icon: 'M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10zM12 21v-8' }
+      ].map((x, i) => ({ ...x, clip: curve(i, 4, 24, 440, 70, 0) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

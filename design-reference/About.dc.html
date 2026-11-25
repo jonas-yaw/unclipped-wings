@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unclipped Wings — About us</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#4A7262}a:hover{color:#064054}
+</style>
+</helmet>
+<main style="font-family: Poppins, system-ui, sans-serif; color: #064054; background: #FAF7F2;">
+
+  <header style="position: relative; overflow: hidden;">
+    <div style="position: relative;">
+      <dc-import name="Nav" active="about" hint-size="100%,108px"></dc-import>
+    </div>
+    <div style="position: relative; max-width: 860px; margin: 0 auto; padding: 88px 24px 140px; box-sizing: border-box; text-align: center;">
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 80px; line-height: 1.04; letter-spacing: -0.02em;">About <span style="font-style: italic; color: #4A7262;">Unclipped Wings</span></h1>
+      <p style="margin: 28px auto 0; max-width: 660px; font-size: 19px; line-height: 1.7; color: #4E6670;">An inclusive advocacy and community support initiative founded on the belief that everyone deserves compassion, understanding, dignity and access to meaningful support.</p>
+    </div>
+  </header>
+
+  <section style="position: relative; background: #E4ECE7; padding: 160px 24px 170px; box-sizing: border-box;">
+    <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" style="position: absolute; left: 0; top: -1px; display: block; width: 100%; height: 90px;"><path d="M0 0 H1440 C1080 90 360 90 0 0 Z" fill="#FAF7F2"></path></svg>
+    <svg aria-hidden="true" viewBox="0 0 1440 48" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px; display: block; width: 100%; height: 48px;"><path d="M0 48 Q720 -48 1440 48 Z" fill="#FAF7F2"></path></svg>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 72px; margin-bottom: 56px;">
+        <h2 style="flex: 1 1 420px; margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em;">Who we are</h2>
+        <p style="flex: 1 1 420px; margin: 0; max-width: 520px; font-size: 17px; line-height: 1.75; color: #4E6670;">We recognise that strong, supportive communities are built when individuals feel valued, heard and empowered. Yet, many people face circumstances that leave them feeling overlooked, misunderstood or disconnected, often without the guidance, encouragement or support systems they need.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        <sc-for list="{{pillars}}" as="c" hint-placeholder-count="3">
+          <article style="display: flex; flex-direction: column; min-height: 520px; overflow: hidden; border-radius: 28px; background: {{c.bg}}; color: {{c.fg}};">
+            <div style="display: flex; flex-direction: column; gap: 16px; padding: 36px 36px 28px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                <h3 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1;">{{c.title}}</h3>
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </div>
+              <p style="margin: 0; font-size: 16px; line-height: 1.7; color: {{c.sub}};">{{c.text}}</p>
+            </div>
+            <img src="{{c.img}}" alt="{{c.alt}}" style="display: block; margin: auto 0 0 36px; width: calc(100% - 36px); height: 230px; object-fit: cover; object-position: {{c.pos}}; border-top-left-radius: 24px;">
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 140px 24px 0; box-sizing: border-box;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 72px; margin-bottom: 56px;">
+      <h2 style="flex: 1 1 420px; margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em;">Our values</h2>
+      <div style="flex: 1 1 420px; max-width: 520px;">
+        <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #4E6670;">At Unclipped Wings, we are committed to fostering a culture of compassion, inclusion and collective responsibility. We believe in the power of human connection, the importance of raising awareness and the positive impact that education, mentorship and community engagement can have on individuals and society.</p>
+        <a href="Contact.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 50px; margin-top: 28px; padding: 0 26px; border-radius: 999px; background: #064054; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none;">Talk to us <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+      <img src="/_blob/e1bb044bce1e77578eff28603824f4ef" alt="A smiling woman in a headwrap" style="display: block; width: 100%; height: 100%; min-height: 300px; border-radius: 28px; object-fit: cover; object-position: 50% 30%; background: #DCE5DF;">
+      <sc-for list="{{values}}" as="v" hint-placeholder-count="6">
+        <article style="display: flex; flex-direction: column; gap: 14px; min-height: 300px; padding: 32px; box-sizing: border-box; border-radius: 28px; background: {{v.bg}}; border: 1px solid {{v.line}};">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="width: 48px; height: 48px; border-radius: 999px; background: {{v.chip}}; display: flex; align-items: center; justify-content: center;">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{v.icon}}"></path></svg>
+            </span>
+          </div>
+          <h3 style="margin: auto 0 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1;">{{v.title}}</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E6670;">{{v.text}}</p>
+        </article>
+      </sc-for>
+      <a href="Contact.dc.html" style="display: flex; flex-direction: column; gap: 14px; min-height: 300px; padding: 32px; box-sizing: border-box; border-radius: 28px; background: #4A7262; color: #FFFFFF; text-decoration: none;">
+        <span style="display: flex;">
+          <img src="/_blob/0660b8257d9e24fd649b05c29f008acf" alt="" style="width: 52px; height: 52px; border-radius: 999px; object-fit: cover; object-position: 50% 30%; border: 3px solid #4A7262;">
+          <img src="/_blob/f4c278b5e9aed4db0517431501d76778" alt="" style="width: 52px; height: 52px; border-radius: 999px; object-fit: cover; margin-left: -14px; border: 3px solid #4A7262;">
+          <img src="/_blob/73d1a8d63661f84690362655710f2e57" alt="" style="width: 52px; height: 52px; border-radius: 999px; object-fit: cover; object-position: 50% 40%; margin-left: -14px; border: 3px solid #4A7262;">
+        </span>
+        <span style="margin-top: auto; font-family: Newsreader, Georgia, serif; font-size: 32px; line-height: 1.1;">You are not alone</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #F1F5F2;">Reach out to us <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F1F5F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 140px 24px 0; box-sizing: border-box;">
+    <div style="max-width: 900px; margin: 0 auto; padding-top: 64px; border-top: 1px solid #E3D3BC; text-align: center;">
+      <p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 38px; line-height: 1.3; color: #064054;">We believe that everyone has the potential to grow, overcome challenges and rediscover their sense of purpose when given the right support and opportunities.</p>
+      <p style="margin: 28px auto 0; max-width: 680px; font-size: 17px; line-height: 1.75; color: #4E6670;">Through our commitment to advocacy, empowerment and community development, we strive to contribute to a society where no one feels forgotten, excluded or left behind.</p>
+    </div>
+  </section>
+
+  <div style="padding-top: 140px;">
+    <dc-import name="Footer" hint-size="100%,900px"></dc-import>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curve = (i, n, gap, H, a, b) => { const W = 1240, w = (W - (n - 1) * gap) / n, x0 = i * (w + gap) / W, x1 = x0 + w / W, pts = [], f = (X) => 1 - Math.pow(2 * X - 1, 2); for (let k = 0; k <= 12; k++) { const t = k / 12, X = x0 + t * (x1 - x0); pts.push((t * 100).toFixed(2) + '% ' + (a * f(X) / H * 100).toFixed(2) + '%'); } for (let k = 12; k >= 0; k--) { const t = k / 12, X = x0 + t * (x1 - x0); pts.push((t * 100).toFixed(2) + '% ' + ((H - b * f(X)) / H * 100).toFixed(2) + '%'); } return 'polygon(' + pts.join(', ') + ')'; };
+    return {
+      pillars: [
+        { title: 'Our mission', bg: '#FFFFFF', fg: '#064054', sub: '#4E6670', text: 'To empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.', img: '/_blob/f4c278b5e9aed4db0517431501d76778', pos: '50% 45%', alt: 'Three friends smiling together outdoors' },
+        { title: 'Our vision', bg: '#064054', fg: '#FFFFFF', sub: '#C5D6CF', text: 'A society where every individual, regardless of gender, age or circumstance, has access to support, dignity, understanding and opportunities to thrive.', img: '/_blob/73d1a8d63661f84690362655710f2e57', pos: '50% 45%', alt: 'A family sharing a group hug' },
+        { title: 'Our approach', bg: '#FFFFFF', fg: '#064054', sub: '#4E6670', text: 'Rooted in creating meaningful connections, encouraging open conversations, challenging stigma and promoting a greater understanding of the experiences people face throughout life.', img: '/_blob/8d3efa79b451cab3e7a0410b9cd4a43c', pos: '45% 72%', alt: 'A woman speaking to a seated community group under a tree' }
+      ],
+      values: [
+        { title: 'Compassion', bg: '#E8D9D3', line: '#E8D9D3', chip: '#FFFFFF', text: 'Approaching every individual with empathy, kindness and understanding.', icon: 'M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z' },
+        { title: 'Dignity', bg: '#FFFFFF', line: '#E3D3BC', chip: '#E4ECE7', text: 'Respecting the worth, experiences and rights of every person.', icon: 'M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z' },
+        { title: 'Empowerment', bg: '#E4ECE7', line: '#E4ECE7', chip: '#FFFFFF', text: 'Encouraging individuals to recognise their strengths, build confidence and realise their potential.', icon: 'M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10zM12 21v-8' },
+        { title: 'Inclusion', bg: '#D6E0E8', line: '#D6E0E8', chip: '#FFFFFF', text: 'Creating welcoming and supportive environments where everyone feels respected, accepted and valued.', icon: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3A6 6 0 0 1 22 20' },
+        { title: 'Advocacy', bg: '#FFFFFF', line: '#E3D3BC', chip: '#E8D9D3', text: 'Challenging stigma, raising awareness and promoting positive social change.', icon: 'M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11' },
+        { title: 'Community', bg: '#E3D3BC', line: '#E3D3BC', chip: '#FFFFFF', text: 'Building meaningful connections and encouraging collective responsibility, understanding and support.', icon: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

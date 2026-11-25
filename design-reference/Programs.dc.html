@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unclipped Wings — Our programmes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#4A7262}a:hover{color:#064054}
+.uw-pcard{position:relative;overflow:hidden;border-radius:28px;aspect-ratio:1/1.08;background:#DCE5DF;outline:none}
+.uw-pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.uw-panel{position:absolute;left:0;right:0;bottom:0;padding:28px 30px 32px;background:#FFFFFF;border-top-left-radius:28px;transform:translateY(calc(100% - 108px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.uw-panel::before{content:"";position:absolute;right:0;top:-28px;width:28px;height:28px;background:radial-gradient(circle at 0 0,transparent 27.5px,#FFFFFF 28px)}
+.uw-panel p{opacity:0;transition:opacity .35s ease .1s}
+.uw-pcard:hover .uw-panel,.uw-pcard:focus-visible .uw-panel{transform:none}
+.uw-pcard:hover .uw-panel p,.uw-pcard:focus-visible .uw-panel p{opacity:1}
+.uw-pcard:hover img,.uw-pcard:focus-visible img{transform:scale(1.05)}
+.uw-pcard:focus-visible{box-shadow:0 0 0 3px #FAF7F2,0 0 0 5px #4A7262}
+@media (hover:none){.uw-panel{transform:none}.uw-panel p{opacity:1}}
+@media (prefers-reduced-motion:reduce){.uw-panel,.uw-panel p,.uw-pcard img{transition:none}}
+</style>
+</helmet>
+<main style="font-family: Poppins, system-ui, sans-serif; color: #064054; background: #FAF7F2;">
+  <dc-import name="PageHeader" title="Our programmes" active="programs" hint-size="100%,440px"></dc-import>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 0; box-sizing: border-box;">
+    <p style="margin: 0 auto 72px; text-align: center; max-width: 760px; font-size: 22px; line-height: 1.6; color: #064054;">At Unclipped Wings, we are committed to providing meaningful support through initiatives that promote emotional wellbeing, personal growth and community connection.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+      <sc-for list="{{programmes}}" as="p" hint-placeholder-count="3">
+        <article class="uw-pcard" tabindex="0">
+          <img src="{{p.img}}" alt="{{p.alt}}" style="object-position: {{p.pos}};">
+          <div class="uw-panel">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #064054;">{{p.title}}</h2>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #4E6670;">{{p.text}}</p>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box;">
+    <div style="padding: 64px 56px; border-radius: 36px; background: #E4ECE7;">
+      <h2 style="margin: 0 0 40px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.1; letter-spacing: -0.01em;">Our activities</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <article style="display: flex; gap: 20px; padding: 32px; border-radius: 24px; background: #FFFFFF;">
+          <span style="width: 52px; height: 52px; border-radius: 999px; background: #E8D9D3; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"></path></svg>
+          </span>
+          <div>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600;">Counselling and mentorship</h3>
+            <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #4E6670;">Individual support for men and women.</p>
+          </div>
+        </article>
+        <article style="display: flex; gap: 20px; padding: 32px; border-radius: 24px; background: #FFFFFF;">
+          <span style="width: 52px; height: 52px; border-radius: 999px; background: #E3D3BC; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A7262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1s6 1 6 1zM12 8c2-4 6-4 6-1s-6 1-6 1z"></path></svg>
+          </span>
+          <div>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600;">October community outreach</h3>
+            <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #4E6670;">Distribution of essential food and household supplies to community members.</p>
+          </div>
+        </article>
+      </div>
+      <p style="margin: 48px 0 0; font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 26px; line-height: 1.35; color: #064054;">We believe that every act of support, no matter how small, can make a meaningful difference.</p>
+    </div>
+  </section>
+
+  <div style="padding-top: 140px;">
+    <dc-import name="Footer" hint-size="100%,900px"></dc-import>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      programmes: [
+        { title: 'Counselling and emotional support', text: 'Providing a supportive space for individuals, both male and female, to receive guidance and emotional support.', img: '/_blob/df8fed70d1b4733dadb87322f96ed6cb', pos: '50% 25%', bg: '#D6E0E8', alt: 'A couple looking at a laptop together' },
+        { title: 'Mentorship', text: 'Encouraging personal growth, confidence and empowerment through guidance and meaningful connections.', img: '/_blob/f4c278b5e9aed4db0517431501d76778', pos: '50% 45%', bg: '#E8D9D3', alt: 'Three friends smiling together outdoors' },
+        { title: 'Community care and outreach', text: 'Providing practical assistance and essential supplies to individuals and families in need.', img: '/_blob/8d3efa79b451cab3e7a0410b9cd4a43c', pos: '45% 70%', bg: '#DCE5DF', alt: 'A woman speaking to a seated community group under a tree' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

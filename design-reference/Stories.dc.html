@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unclipped Wings — Our stories</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#4A7262}a:hover{color:#064054}
+</style>
+</helmet>
+<main style="font-family: Poppins, system-ui, sans-serif; color: #064054; background: #FAF7F2;">
+  <dc-import name="PageHeader" title="Our stories" active="stories" hint-size="100%,380px"></dc-import>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px;">
+    <sc-for list="{{stories}}" as="s" hint-placeholder-count="4">
+      <article id="{{s.id}}" style="display: flex; flex-wrap: wrap; gap: 32px 72px; padding: 64px 56px; border-radius: 36px; background: {{s.bg}};">
+        <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+          <svg aria-hidden="true" width="40" height="32" viewBox="0 0 40 32" fill="#4A7262"><path d="M0 32V19C0 8 6 1.5 16 0l1.6 4.4C11.8 6 8.8 9.8 8.6 15H16v17zm22 0V19C22 8 28 1.5 38 0l1.6 4.4C33.8 6 30.8 9.8 30.6 15H38v17z"></path></svg>
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.15;">{{s.title}}</h2>
+          <p style="margin: 0; font-size: 14px; font-style: italic; color: #4E6670;">Shared with permission. Name withheld to protect privacy.</p>
+        </div>
+        <div style="flex: 1.6 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; font-size: 17px; line-height: 1.75; color: #064054;">
+          <sc-for list="{{s.body}}" as="para" hint-placeholder-count="3">
+            <p style="margin: 0;">{{para}}</p>
+          </sc-for>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+  <div style="padding-top: 140px;">
+    <dc-import name="Footer" hint-size="100%,900px"></dc-import>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stories: [
+        { id: 'vulnerability', bg: '#E8D9D3', title: 'A story of vulnerability, resilience and the need for support', body: [
+          'Her journey has been shaped by difficult circumstances from an early age. Following a serious illness during childhood, she experienced ongoing challenges that affected different aspects of her life.',
+          'As a mother of two, she has faced significant difficulties navigating parenthood without a stable partner or consistent support system. Her vulnerability has also exposed her to exploitation by men who have taken advantage of her circumstances.',
+          'Her experience highlights the challenges faced by individuals living with mental health difficulties, particularly those who lack adequate protection, family support and access to essential resources.',
+          'At Unclipped Wings, we believe that individuals in vulnerable circumstances deserve compassion, dignity, protection and meaningful support, not judgement or exploitation.',
+          'Her story reminds us why accessible support, community awareness and advocacy matter.'
+        ] },
+        { id: 'loneliness', bg: '#DCE5DF', title: 'A story of loss, loneliness and the need for compassion', body: [
+          'At 65, she has endured significant loss, including the death of her husband twenty years ago. She has also faced the emotional challenges of childlessness, which she associates with hormonal health issues, alongside ongoing trauma, stress and loneliness.',
+          'Her story reminds us of the importance of compassion, understanding and support for individuals navigating loss and isolation.',
+          'At Unclipped Wings, we believe no one should have to face life’s challenges alone. Everyone deserves dignity, care and a sense of belonging.'
+        ] },
+        { id: 'stigma', bg: '#E3D3BC', title: 'A story of loss, stigma and the need for compassion', body: [
+          'She is a mother of four who has endured unimaginable loss, having lost all her children and almost all her grandchildren. The death of her son and his wife while she was pregnant with her second son added to her grief.',
+          'These painful experiences have left her facing deep emotional trauma, social stigma and significant physical challenges, including paralysis. She has also been labelled a witch and currently lacks a safe and stable place to call home.',
+          'Her story highlights the devastating effects of grief, discrimination and social isolation. At Unclipped Wings, we believe everyone deserves dignity, protection, compassionate care and a safe place to call home, regardless of their circumstances.'
+        ] },
+        { id: 'belonging', bg: '#D6E0E8', title: 'The need for care, dignity and belonging', body: [
+          'She is a mother of three who has experienced profound family loss and hardship. Her eldest son left for Southern Ghana over 30 years ago and never returned. Her second-born child also died prematurely, leaving her with deep grief and emotional distress.',
+          'Over the years, these painful experiences have contributed to significant trauma and hardship. Today, she is completely paralysed and unable to walk, leaving her dependent on others for daily care. She also faces social stigma and challenges finding a safe and stable place to live.',
+          'Her circumstances remind us of the importance of compassion, practical assistance and community support. At Unclipped Wings, we believe every individual deserves dignity, proper care, safety and a place where they feel valued and included.'
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
