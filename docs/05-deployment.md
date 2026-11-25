@@ -24,6 +24,8 @@ ADMIN_PASSWORD=...
 
 ## Deploy steps
 
+`./deploy.sh` (in the project root) runs these steps with maintenance mode, `set -euo pipefail` and a queue restart. Run it from `/var/www/unclippedwings/current` as the deploy user.
+
 ```
 composer install --no-dev --optimize-autoloader
 npm ci && npm run build:ssr
@@ -32,6 +34,11 @@ php artisan storage:link
 php artisan optimize        # config/route/view cache
 php artisan inertia:stop-ssr   # Supervisor restarts it
 ```
+
+Ready-made config files, with this app's paths:
+
+- `docs/nginx/unclippedwings.conf` — site config with gzip and long caching for `/build` and `/fonts` (needed for the Lighthouse score).
+- `docs/supervisor/unclippedwings-ssr.conf` and `docs/supervisor/unclippedwings-queue.conf`.
 
 ## Supervisor: Inertia SSR
 
