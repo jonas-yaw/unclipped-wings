@@ -30,7 +30,7 @@ type Props = {
 };
 
 const fieldClass =
-    'block w-full rounded-xl border border-field-border bg-white px-[18px] text-[15px] text-teal placeholder:text-[#6B7C83] focus:border-green focus:outline-2 focus:outline-offset-1 focus:outline-green aria-invalid:border-[#B3261E]';
+    'block w-full rounded-xl border border-field-border bg-white px-[18px] text-[15px] text-teal placeholder:text-placeholder focus:border-green focus:outline-2 focus:outline-offset-1 focus:outline-green aria-invalid:border-danger';
 
 function InfoRow({
     icon,
@@ -94,7 +94,7 @@ function Field({
             </label>
             {children}
             {error && (
-                <p id={`${id}-error`} className="mt-2 text-sm text-[#B3261E]">
+                <p id={`${id}-error`} className="mt-2 text-sm text-danger">
                     {error}
                 </p>
             )}

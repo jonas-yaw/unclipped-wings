@@ -1,58 +1,80 @@
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
-import * as React from "react"
+import { Link } from '@inertiajs/react';
+import type { ComponentProps, ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
-import { cn } from "@/lib/utils"
+const variants = {
+    primary: 'bg-green text-white hover:bg-green-dark',
+    secondary: 'border border-field-border bg-white text-teal hover:bg-sage-light',
+    danger: 'bg-danger text-white hover:bg-danger-dark',
+    ghost: 'text-teal hover:bg-sage-light',
+};
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
-        outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-md px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-)
+const sizes = {
+    md: 'min-h-11 px-5 text-[15px]',
+    sm: 'min-h-9 px-3.5 text-sm',
+    icon: 'size-11 justify-center',
+};
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
-  const Comp = asChild ? Slot : "button"
+type BaseProps = {
+    variant?: keyof typeof variants;
+    size?: keyof typeof sizes;
+    className?: string;
+    children: ReactNode;
+};
 
-  return (
-    <Comp
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
+type Props = BaseProps &
+    (
+        | ({ href: string; external?: boolean } & Omit<
+              ComponentProps<'a'>,
+              'href' | 'className' | 'children'
+          >)
+        | ({ href?: undefined; external?: undefined } & Omit<
+              ComponentProps<'button'>,
+              'className' | 'children'
+          >)
+    );
+
+export default function Button({
+    variant = 'primary',
+    size = 'md',
+    className,
+    children,
+    ...props
+}: Props) {
+    const classes = cn(
+        'inline-flex shrink-0 items-center gap-2 rounded-full font-medium whitespace-nowrap no-underline transition-colors duration-200 ease-brand disabled:pointer-events-none disabled:opacity-50',
+        variants[variant],
+        sizes[size],
+        className,
+    );
+
+    if (props.href === undefined) {
+        const {
+            type = 'button',
+            external: _external,
+            ...rest
+        } = props as ComponentProps<'button'> & { external?: undefined };
+
+        return (
+            <button type={type} className={classes} {...rest}>
+                {children}
+            </button>
+        );
+    }
+
+    const { href, external, ...rest } = props;
+
+    if (external) {
+        return (
+            <a href={href} className={classes} {...rest}>
+                {children}
+            </a>
+        );
+    }
+
+    return (
+        <Link href={href} className={classes} {...(rest as object)}>
+            {children}
+        </Link>
+    );
 }
-
-export { Button, buttonVariants }

@@ -55,6 +55,28 @@ const strokeIcons = {
     ),
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
     close: <path d="M6 6l12 12M18 6 6 18" />,
+    // Admin
+    book: <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" />,
+    grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
+    settings: (
+        <>
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" />
+        </>
+    ),
+    'chevron-up': <path d="m6 15 6-6 6 6" />,
+    'chevron-down': <path d="m6 9 6 6 6-6" />,
+    edit: <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />,
+    trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+    external: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />,
+    search: (
+        <>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+        </>
+    ),
+    logout: <path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" />,
+    check: <path d="m5 12 5 5 9-10" />,
 };
 
 export type IconName = keyof typeof strokeIcons | 'quote';

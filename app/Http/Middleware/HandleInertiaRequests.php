@@ -2,9 +2,12 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\ContactMessage;
 use App\Support\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -52,14 +55,36 @@ class HandleInertiaRequests extends Middleware
                     'copyright' => str_replace(':year', (string) now()->year, config('site.footer.copyright')),
                 ],
             ],
+            // The contact form flashes `true`; the admin flashes a message.
             'flash' => [
-                'success' => fn () => (bool) $request->session()->get('success'),
-                'error' => fn () => (bool) $request->session()->get('error'),
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
             ],
             'currentRoute' => fn () => $request->route()?->getName(),
-            'auth' => [
-                'user' => $request->user(),
+            'auth' => fn () => [
+                'user' => $request->user()?->is_admin
+                    ? $request->user()->only(['id', 'name', 'email'])
+                    : null,
             ],
+            'unreadMessagesCount' => fn () => $request->user()?->is_admin
+                ? ContactMessage::whereNull('read_at')->count()
+                : null,
+            'adminNav' => fn () => $request->user()?->is_admin
+                ? collect(config('admin.nav'))
+                    ->filter(fn (array $item) => Route::has($item['route']))
+                    ->map(fn (array $item) => [
+                        'label' => $item['label'],
+                        'href' => route($item['route'], absolute: false),
+                        'icon' => $item['icon'],
+                        'badge' => $item['badge'] ?? null,
+                        'active' => $request->routeIs(
+                            Str::endsWith($item['route'], ['.index', '.edit'])
+                                ? Str::beforeLast($item['route'], '.').'.*'
+                                : $item['route']
+                        ),
+                    ])
+                    ->values()
+                : null,
         ];
     }
 }

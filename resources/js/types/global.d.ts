@@ -1,3 +1,4 @@
+import type { AdminNavItem, Flash } from '@/types/admin';
 import type { Auth } from '@/types/auth';
 import type { SiteSettings, SiteShared } from '@/types/site';
 
@@ -8,8 +9,10 @@ declare module '@inertiajs/core' {
             auth: Auth;
             settings: SiteSettings;
             site: SiteShared;
-            flash: { success: boolean; error: boolean };
+            flash: Flash;
             currentRoute: string | null;
+            unreadMessagesCount: number | null;
+            adminNav: AdminNavItem[] | null;
             [key: string]: unknown;
         };
     }

@@ -32,6 +32,10 @@
     --color-mint: #c5d6cf;
     --color-sage-on-dark: #a9c2b8;
     --color-field-border: #7f8f96;
+    --color-placeholder: #6b7c83;
+    --color-green-dark: #3f6355;
+    --color-danger: #b3261e;
+    --color-danger-dark: #9a2019;
 
     --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Newsreader', ui-serif, Georgia, serif;

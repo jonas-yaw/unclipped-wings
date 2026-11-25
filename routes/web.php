@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\StoryController as AdminStoryController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\PageController;
@@ -17,6 +19,12 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])
     ->middleware('throttle:5,1')
     ->name('contact.send');
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::resource('stories', AdminStoryController::class)->except('show');
+    Route::post('stories/{story}/move', [AdminStoryController::class, 'move'])->name('stories.move');
+});
 
 // Temporary component review page. Remove in phase 08.
 if (app()->environment('local')) {
