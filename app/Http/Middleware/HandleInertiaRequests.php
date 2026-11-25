@@ -41,6 +41,18 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'settings' => fn () => Arr::except(Settings::all(), ['notify_email']),
+            'site' => fn () => [
+                'name' => config('site.name'),
+                'tagline' => config('site.tagline'),
+                'nav' => config('site.nav'),
+                'nav_cta' => config('site.nav_cta'),
+                'cta_band' => config('site.cta_band'),
+                'footer' => [
+                    ...config('site.footer'),
+                    'copyright' => str_replace(':year', (string) now()->year, config('site.footer.copyright')),
+                ],
+            ],
+            'currentRoute' => fn () => $request->route()?->getName(),
             'auth' => [
                 'user' => $request->user(),
             ],

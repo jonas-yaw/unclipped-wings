@@ -19,11 +19,11 @@ return [
     'tagline' => 'Rooted in strength. Rising in grace.',
 
     'nav' => [
-        ['label' => 'Home', 'href' => '/'],
-        ['label' => 'About', 'href' => '/about'],
-        ['label' => 'Our Focus', 'href' => '/our-focus'],
-        ['label' => 'Programmes', 'href' => '/programmes'],
-        ['label' => 'Stories', 'href' => '/stories'],
+        ['label' => 'Home', 'href' => '/', 'route' => 'home'],
+        ['label' => 'About', 'href' => '/about', 'route' => 'about'],
+        ['label' => 'Our Focus', 'href' => '/our-focus', 'route' => 'focus'],
+        ['label' => 'Programmes', 'href' => '/programmes', 'route' => 'programmes'],
+        ['label' => 'Stories', 'href' => '/stories', 'route' => 'stories'],
     ],
 
     'nav_cta' => ['label' => 'Contact us', 'href' => '/contact'],
@@ -107,12 +107,12 @@ return [
     ],
 
     'values' => [
-        ['title' => 'Compassion', 'text' => 'Approaching every individual with empathy, kindness and understanding.', 'icon' => 'compassion'],
-        ['title' => 'Dignity', 'text' => 'Respecting the worth, experiences and rights of every person.', 'icon' => 'dignity'],
-        ['title' => 'Empowerment', 'text' => 'Encouraging individuals to recognise their strengths, build confidence and realise their potential.', 'icon' => 'empowerment'],
-        ['title' => 'Inclusion', 'text' => 'Creating welcoming and supportive environments where everyone feels respected, accepted and valued.', 'icon' => 'inclusion'],
-        ['title' => 'Advocacy', 'text' => 'Challenging stigma, raising awareness and promoting positive social change.', 'icon' => 'advocacy'],
-        ['title' => 'Community', 'text' => 'Building meaningful connections and encouraging collective responsibility, understanding and support.', 'icon' => 'community'],
+        ['title' => 'Compassion', 'text' => 'Approaching every individual with empathy, kindness and understanding.', 'icon' => 'heart'],
+        ['title' => 'Dignity', 'text' => 'Respecting the worth, experiences and rights of every person.', 'icon' => 'shield'],
+        ['title' => 'Empowerment', 'text' => 'Encouraging individuals to recognise their strengths, build confidence and realise their potential.', 'icon' => 'leaf'],
+        ['title' => 'Inclusion', 'text' => 'Creating welcoming and supportive environments where everyone feels respected, accepted and valued.', 'icon' => 'people'],
+        ['title' => 'Advocacy', 'text' => 'Challenging stigma, raising awareness and promoting positive social change.', 'icon' => 'megaphone'],
+        ['title' => 'Community', 'text' => 'Building meaningful connections and encouraging collective responsibility, understanding and support.', 'icon' => 'home'],
     ],
 
     'focus' => [

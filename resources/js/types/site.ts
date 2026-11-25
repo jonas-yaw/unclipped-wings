@@ -1,0 +1,27 @@
+export type SiteNavItem = { label: string; href: string; route?: string };
+
+export type SiteSettings = {
+    phone?: string | null;
+    email?: string | null;
+    address?: string | null;
+    emergency_number?: string | null;
+    instagram_url?: string | null;
+    facebook_url?: string | null;
+};
+
+export type SiteShared = {
+    name: string;
+    tagline: string;
+    nav: SiteNavItem[];
+    nav_cta: SiteNavItem;
+    cta_band: { heading: string; email_label: string; phone_label: string };
+    footer: {
+        description: string;
+        contact_heading: string;
+        explore_heading: string;
+        explore: SiteNavItem[];
+        focus_heading: string;
+        focus: SiteNavItem[];
+        copyright: string;
+    };
+};
