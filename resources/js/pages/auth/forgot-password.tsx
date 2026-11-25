@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import Button from '@/components/ui/button';
 import TextField from '@/components/ui/text-field';
 import AuthLayout from '@/layouts/auth-layout';
+import { focusFirstError } from '@/lib/focus-first-error';
 
 export default function ForgotPassword({ status }: { status?: string }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -11,7 +12,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        post('/forgot-password');
+        post('/forgot-password', { onError: focusFirstError });
     };
 
     return (

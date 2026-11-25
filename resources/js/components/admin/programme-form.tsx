@@ -8,6 +8,7 @@ import ImageField from '@/components/ui/image-field';
 import TextField from '@/components/ui/text-field';
 import TextareaField from '@/components/ui/textarea-field';
 import ToggleField from '@/components/ui/toggle-field';
+import { focusFirstError } from '@/lib/focus-first-error';
 import { cn } from '@/lib/utils';
 
 export type ProgrammeFormData = {
@@ -53,7 +54,11 @@ export default function ProgrammeForm({
         transform((current) =>
             method === 'put' ? { ...current, _method: 'put' } : current,
         );
-        post(action, { forceFormData: true, preserveScroll: true });
+        post(action, {
+            forceFormData: true,
+            preserveScroll: true,
+            onError: focusFirstError,
+        });
     };
 
     const positionChoices = [...presets, { label: 'Custom', value: 'custom' }];

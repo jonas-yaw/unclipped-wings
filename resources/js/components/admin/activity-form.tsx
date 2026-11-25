@@ -7,6 +7,7 @@ import SelectField from '@/components/ui/select-field';
 import TextField from '@/components/ui/text-field';
 import TextareaField from '@/components/ui/textarea-field';
 import ToggleField from '@/components/ui/toggle-field';
+import { focusFirstError } from '@/lib/focus-first-error';
 import type { Activity } from '@/types/site';
 
 export type ActivityFormData = {
@@ -41,7 +42,10 @@ export default function ActivityForm({
 
     const onSubmit = (e: FormEvent) => {
         e.preventDefault();
-        submit(method, action, { preserveScroll: true });
+        submit(method, action, {
+            preserveScroll: true,
+            onError: focusFirstError,
+        });
     };
 
     return (

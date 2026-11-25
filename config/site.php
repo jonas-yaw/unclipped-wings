@@ -154,6 +154,18 @@ return [
         'back' => 'All stories',
     ],
 
+    // Error pages. The 500 text reuses the approved contact-form error message;
+    // the 404 heading is a placeholder (see docs/OPEN-QUESTIONS.md #9).
+    'errors' => [
+        'not_found' => ['title' => 'Page not found'],
+        'server' => [
+            'title' => 'Something went wrong.',
+            // :phone is replaced with the phone setting.
+            'text' => 'Please try again, or call us on :phone.',
+        ],
+        'home' => ['label' => 'Home', 'href' => '/'],
+    ],
+
     'contact' => [
         'title' => 'Contact us',
         'heading' => 'Need more information? Get in touch with us',

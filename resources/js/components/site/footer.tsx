@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { responsive } from '@/lib/images';
 import Button from './button';
 import Icon from './icon';
 import type { IconName } from './icon';
@@ -22,7 +23,11 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                             className="inline-flex min-h-11 items-center"
                         >
                             <img
-                                src="/images/brand/logo-light.png"
+                                {...responsive(
+                                    '/images/brand/logo-light.png',
+                                    '169px',
+                                )}
+                                loading="lazy"
                                 alt={site.name}
                                 width={169}
                                 height={84}
@@ -219,9 +224,9 @@ function FooterColumn({
 }) {
     return (
         <div className={`min-w-0 ${className}`}>
-            <h3 className="mb-6 text-sm font-semibold tracking-[0.08em] text-white uppercase">
+            <h2 className="mb-6 text-sm font-semibold tracking-[0.08em] text-white uppercase">
                 {heading}
-            </h3>
+            </h2>
             <div className={`flex flex-col text-[15px] ${gap}`}>{children}</div>
         </div>
     );

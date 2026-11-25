@@ -10,3 +10,4 @@ Build with the placeholder noted; these are all editable later (settings or seed
 6. **Team section** on About — not built (no photos/names supplied). Add later if provided.
 7. **Photo consent** — confirm the organisation has permission for every identifiable person in the photos used.
 8. **Story review** — health-related story content should be reviewed by the client before launch (per scope).
+9. **Error page wording** — the 404 page uses the placeholder heading “Page not found”; the 500 page reuses the approved contact-form error message. Confirm or supply wording (`config/site.php` → `errors`).

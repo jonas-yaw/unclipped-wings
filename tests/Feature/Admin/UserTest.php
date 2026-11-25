@@ -61,5 +61,5 @@ it('forbids non-admins from managing users', function () {
 
     $this->actingAs(User::factory()->create())
         ->delete("/admin/users/{$admin->id}")
-        ->assertForbidden();
+        ->assertNotFound();
 });

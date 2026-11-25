@@ -1,3 +1,4 @@
+import { responsive } from '@/lib/images';
 import type { Programme } from '@/types/site';
 
 export default function ProgrammeCard({ programme }: { programme: Programme }) {
@@ -5,10 +6,13 @@ export default function ProgrammeCard({ programme }: { programme: Programme }) {
         <article className="uw-pcard" tabIndex={0}>
             {programme.image_url && (
                 <img
-                    src={programme.image_url}
-                    alt=""
                     width={800}
                     height={864}
+                    {...responsive(
+                        programme.image_url,
+                        '(min-width: 768px) 400px, calc(100vw - 48px)',
+                    )}
+                    alt=""
                     loading="lazy"
                     style={{ objectPosition: programme.image_position }}
                 />

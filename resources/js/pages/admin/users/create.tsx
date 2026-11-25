@@ -5,6 +5,7 @@ import Card from '@/components/ui/card';
 import PageTitle from '@/components/ui/page-title';
 import TextField from '@/components/ui/text-field';
 import AdminLayout from '@/layouts/admin-layout';
+import { focusFirstError } from '@/lib/focus-first-error';
 
 export default function CreateUser() {
     const { data, setData, post, processing, errors } = useForm({
@@ -18,12 +19,14 @@ export default function CreateUser() {
         e.preventDefault();
         post('/admin/users', {
             preserveScroll: true,
-            onError: () =>
+            onError: (errors) => {
                 setData((current) => ({
                     ...current,
                     password: '',
                     password_confirmation: '',
-                })),
+                }));
+                focusFirstError(errors);
+            },
         });
     };
 

@@ -130,7 +130,7 @@ it('forbids non-admins from changing stories', function () {
     $story = Story::factory()->create();
     $this->actingAs(User::factory()->create());
 
-    $this->post('/admin/stories', storyData())->assertForbidden();
-    $this->delete("/admin/stories/{$story->id}")->assertForbidden();
+    $this->post('/admin/stories', storyData())->assertNotFound();
+    $this->delete("/admin/stories/{$story->id}")->assertNotFound();
     expect(Story::count())->toBe(1);
 });

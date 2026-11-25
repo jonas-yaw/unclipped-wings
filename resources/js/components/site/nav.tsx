@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { responsive } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import Button from './button';
 import Icon from './icon';
@@ -14,14 +15,19 @@ export default function Nav({ active }: Props) {
     const current = active ?? currentRoute;
     const [open, setOpen] = useState(false);
     const panelId = useId();
+    const toggleRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         if (!open) {
             return;
         }
 
-        const onKey = (e: KeyboardEvent) =>
-            e.key === 'Escape' && setOpen(false);
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setOpen(false);
+                toggleRef.current?.focus();
+            }
+        };
         window.addEventListener('keydown', onKey);
 
         return () => window.removeEventListener('keydown', onKey);
@@ -34,7 +40,7 @@ export default function Nav({ active }: Props) {
         >
             <Link href="/" className="inline-flex min-h-11 items-center">
                 <img
-                    src="/images/brand/logo.png"
+                    {...responsive('/images/brand/logo.png', '121px')}
                     alt={site.name}
                     width={121}
                     height={60}
@@ -61,6 +67,7 @@ export default function Nav({ active }: Props) {
             </Button>
 
             <button
+                ref={toggleRef}
                 type="button"
                 className="inline-flex size-11 items-center justify-center rounded-full text-teal min-[900px]:hidden"
                 aria-expanded={open}

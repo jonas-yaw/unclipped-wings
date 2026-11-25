@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import Button from '@/components/ui/button';
 import TextField from '@/components/ui/text-field';
 import AuthLayout from '@/layouts/auth-layout';
+import { focusFirstError } from '@/lib/focus-first-error';
 
 type Props = {
     token: string;
@@ -20,6 +21,7 @@ export default function ResetPassword({ token, email }: Props) {
     const submit = (e: FormEvent) => {
         e.preventDefault();
         post('/reset-password', {
+            onError: focusFirstError,
             onFinish: () => reset('password', 'password_confirmation'),
         });
     };

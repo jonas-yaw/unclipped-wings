@@ -3,16 +3,10 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import '../css/app.css';
-
-const appName = import.meta.env.VITE_APP_NAME || 'Unclipped Wings';
+import { formatTitle } from './lib/title';
 
 createInertiaApp({
-    title: (title) =>
-        !title
-            ? appName
-            : title.includes(appName)
-              ? title
-              : `${title} - ${appName}`,
+    title: formatTitle,
     resolve: (name) =>
         resolvePageComponent(
             `./pages/${name}.tsx`,

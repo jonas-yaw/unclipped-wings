@@ -15,6 +15,7 @@ export default function Story({ content, story }: Props) {
         <SiteLayout
             title={story.title}
             description={story.excerpt}
+            type="article"
             header={
                 <header className="bg-ivory">
                     <Nav active="stories" />

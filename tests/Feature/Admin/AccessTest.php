@@ -8,10 +8,10 @@ it('redirects guests to the login page', function (string $url) {
     $this->get($url)->assertRedirect(route('login'));
 })->with(['/admin', '/admin/stories', '/admin/programmes', '/admin/activities', '/admin/messages', '/admin/settings', '/admin/users']);
 
-it('forbids users who are not admins', function () {
+it('hides the admin from users who are not admins (403 shown as 404)', function () {
     $this->actingAs(User::factory()->create())
         ->get('/admin')
-        ->assertForbidden();
+        ->assertNotFound();
 });
 
 it('shows the dashboard to admins', function () {

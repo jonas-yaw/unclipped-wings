@@ -5,6 +5,7 @@ import Card from '@/components/ui/card';
 import PageTitle from '@/components/ui/page-title';
 import TextField from '@/components/ui/text-field';
 import AdminLayout from '@/layouts/admin-layout';
+import { focusFirstError } from '@/lib/focus-first-error';
 
 type Settings = {
     phone: string;
@@ -59,7 +60,10 @@ export default function SettingsPage({ settings }: { settings: Settings }) {
 
     const onSubmit = (e: FormEvent) => {
         e.preventDefault();
-        put('/admin/settings', { preserveScroll: true });
+        put('/admin/settings', {
+            preserveScroll: true,
+            onError: focusFirstError,
+        });
     };
 
     return (

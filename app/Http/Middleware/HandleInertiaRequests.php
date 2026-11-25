@@ -57,10 +57,15 @@ class HandleInertiaRequests extends Middleware
             ],
             // The contact form flashes `true`; the admin flashes a message.
             'flash' => [
-                'success' => fn () => $request->session()->get('success'),
-                'error' => fn () => $request->session()->get('error'),
+                'success' => fn () => $request->hasSession() ? $request->session()->get('success') : null,
+                'error' => fn () => $request->hasSession() ? $request->session()->get('error') : null,
             ],
             'currentRoute' => fn () => $request->route()?->getName(),
+            // Absolute URLs built from APP_URL so link previews work behind proxies.
+            'seo' => fn () => [
+                'canonical' => rtrim(config('app.url'), '/').($request->path() === '/' ? '/' : '/'.$request->path()),
+                'image' => rtrim(config('app.url'), '/').'/images/og-default.jpg',
+            ],
             'auth' => fn () => [
                 'user' => $request->user()?->is_admin
                     ? $request->user()->only(['id', 'name', 'email'])

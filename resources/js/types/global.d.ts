@@ -11,6 +11,7 @@ declare module '@inertiajs/core' {
             site: SiteShared;
             flash: Flash;
             currentRoute: string | null;
+            seo: { canonical: string; image: string };
             unreadMessagesCount: number | null;
             adminNav: AdminNavItem[] | null;
             [key: string]: unknown;

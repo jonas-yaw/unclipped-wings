@@ -8,6 +8,7 @@ import Icon from '@/components/site/icon';
 import type { IconName } from '@/components/site/icon';
 import PageHeader from '@/components/site/page-header';
 import SiteLayout from '@/layouts/site-layout';
+import { focusFirstError } from '@/lib/focus-first-error';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -124,7 +125,7 @@ export default function Contact({ content, formToken }: Props) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        post('/contact', { preserveScroll: true });
+        post('/contact', { preserveScroll: true, onError: focusFirstError });
     };
 
     const described = (key: keyof typeof errors) =>
@@ -137,6 +138,7 @@ export default function Contact({ content, formToken }: Props) {
     return (
         <SiteLayout
             title={content.title}
+            description={content.heading}
             header={<PageHeader title={content.title} active="contact" />}
             showCta={false}
         >

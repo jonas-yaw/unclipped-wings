@@ -2,19 +2,13 @@ import { createInertiaApp } from '@inertiajs/react';
 import createServer from '@inertiajs/react/server';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import ReactDOMServer from 'react-dom/server';
-
-const appName = import.meta.env.VITE_APP_NAME || 'Unclipped Wings';
+import { formatTitle } from './lib/title';
 
 createServer((page) =>
     createInertiaApp({
         page,
         render: ReactDOMServer.renderToString,
-        title: (title) =>
-            !title
-                ? appName
-                : title.includes(appName)
-                  ? title
-                  : `${title} - ${appName}`,
+        title: formatTitle,
         resolve: (name) =>
             resolvePageComponent(
                 `./pages/${name}.tsx`,

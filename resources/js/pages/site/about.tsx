@@ -6,6 +6,7 @@ import Icon from '@/components/site/icon';
 import type { IconName } from '@/components/site/icon';
 import PageHeader from '@/components/site/page-header';
 import SiteLayout from '@/layouts/site-layout';
+import { responsive } from '@/lib/images';
 import { bgTint, borderTint } from '@/lib/tints';
 import { cn } from '@/lib/utils';
 
@@ -102,10 +103,11 @@ export default function About({ content, values }: Props) {
 
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
                     <img
-                        src={content.portrait.src}
+                        {...responsive(
+                            content.portrait.src,
+                            '(min-width: 768px) 400px, calc(100vw - 48px)',
+                        )}
                         alt={content.portrait.alt}
-                        width={900}
-                        height={1350}
                         loading="lazy"
                         className="block size-full min-h-[300px] rounded-card bg-sage-pale object-cover object-[50%_30%]"
                     />
@@ -146,7 +148,7 @@ export default function About({ content, values }: Props) {
                             {tileImages.map((img, i) => (
                                 <img
                                     key={img.src}
-                                    src={img.src}
+                                    {...responsive(img.src, '52px')}
                                     alt=""
                                     loading="lazy"
                                     className={cn(
@@ -213,7 +215,10 @@ function PillarCard({ pillar }: { pillar: Pillar }) {
                 </p>
             </div>
             <img
-                src={pillar.image}
+                {...responsive(
+                    pillar.image,
+                    '(min-width: 768px) 400px, calc(100vw - 48px)',
+                )}
                 alt={pillar.alt}
                 loading="lazy"
                 className="mt-auto ml-8 block h-[230px] w-[calc(100%-2rem)] rounded-tl-[24px] object-cover md:ml-9 md:w-[calc(100%-2.25rem)]"

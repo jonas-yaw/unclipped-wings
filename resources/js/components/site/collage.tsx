@@ -1,4 +1,5 @@
 import { useInView } from '@/hooks/use-in-view';
+import { responsive } from '@/lib/images';
 import { cn } from '@/lib/utils';
 
 const photo = 'uw-pop block w-full rounded-panel object-cover';
@@ -15,7 +16,10 @@ export default function Collage() {
             )}
         >
             <img
-                src="/images/collage-portrait-bw.jpg"
+                {...responsive(
+                    '/images/collage-portrait-bw.jpg',
+                    '(min-width: 768px) 300px, 45vw',
+                )}
                 alt="A smiling woman in a headwrap"
                 width={900}
                 height={1350}
@@ -27,7 +31,10 @@ export default function Collage() {
             />
             <div className="flex flex-col gap-4 pt-10 md:gap-5 md:pt-16">
                 <img
-                    src="/images/collage-selfie.jpg"
+                    {...responsive(
+                        '/images/collage-selfie.jpg',
+                        '(min-width: 768px) 300px, 45vw',
+                    )}
                     alt="Three friends smiling in a selfie outdoors"
                     width={1400}
                     height={933}
@@ -39,7 +46,10 @@ export default function Collage() {
                     style={{ animationDelay: '0.15s' }}
                 />
                 <img
-                    src="/images/collage-women-group.jpg"
+                    {...responsive(
+                        '/images/collage-women-group.jpg',
+                        '(min-width: 768px) 300px, 45vw',
+                    )}
                     alt="Women and a young girl smiling together at a community event"
                     width={1400}
                     height={933}

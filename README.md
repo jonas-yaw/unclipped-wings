@@ -34,6 +34,8 @@ php artisan storage:link   # serves admin uploads (programme images) from /stora
 composer run dev
 ```
 
+After changing a photo in `public/images`, run `php artisan images:optimise` to rebuild the WebP versions, the srcset manifest and the share image, then commit the output.
+
 ## Phases
 
 | # | Phase | Result |

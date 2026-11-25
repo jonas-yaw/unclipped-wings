@@ -9,6 +9,7 @@ import DateField from '@/components/ui/date-field';
 import TextField from '@/components/ui/text-field';
 import TextareaField from '@/components/ui/textarea-field';
 import ToggleField from '@/components/ui/toggle-field';
+import { focusFirstError } from '@/lib/focus-first-error';
 import { cn } from '@/lib/utils';
 import type { Story } from '@/types/site';
 
@@ -65,7 +66,10 @@ export default function StoryForm({
 
     const onSubmit = (e: FormEvent) => {
         e.preventDefault();
-        submit(method, action, { preserveScroll: true });
+        submit(method, action, {
+            preserveScroll: true,
+            onError: focusFirstError,
+        });
     };
 
     return (

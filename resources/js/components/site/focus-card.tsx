@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { responsive } from '@/lib/images';
 import Icon from './icon';
 import type { IconName } from './icon';
 
@@ -35,7 +36,10 @@ export default function FocusCard({
             style={{ animationDelay: delay }}
         >
             <img
-                src={card.image}
+                {...responsive(
+                    card.image,
+                    '(min-width: 768px) 300px, calc(100vw - 48px)',
+                )}
                 alt=""
                 loading="lazy"
                 className="absolute top-[120px] left-0 h-[calc(100%-120px)] w-full object-cover"

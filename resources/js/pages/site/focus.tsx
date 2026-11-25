@@ -7,6 +7,7 @@ import PageHeader from '@/components/site/page-header';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import SiteLayout from '@/layouts/site-layout';
 import { curveClip } from '@/lib/curve-clip';
+import { responsive } from '@/lib/images';
 import { bgTint } from '@/lib/tints';
 import { cn } from '@/lib/utils';
 
@@ -47,10 +48,12 @@ export default function Focus({ content }: Props) {
                     {content.lead}
                 </p>
                 <img
-                    src={content.image.src}
+                    {...responsive(
+                        content.image.src,
+                        '(min-width: 768px) 560px, calc(100vw - 48px)',
+                    )}
                     alt={content.image.alt}
-                    width={800}
-                    height={1200}
+                    fetchPriority="high"
                     className="block h-[320px] min-w-0 flex-[1_1_400px] rounded-panel-lg bg-blush object-cover object-[50%_35%] md:h-[440px]"
                 />
             </Container>

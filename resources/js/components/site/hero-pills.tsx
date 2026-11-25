@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { responsive } from '@/lib/images';
 
 const pills = [
     { x: 0.17, y: 0.11, width: 0.64, from: 'a', delay: '0.15s' },
@@ -33,7 +34,10 @@ export default function HeroPills({ src, alt }: { src: string; alt: string }) {
             {pills.map((p, i) => (
                 <img
                     key={i}
-                    src={src}
+                    {...responsive(
+                        src,
+                        '(min-width: 900px) 560px, calc(100vw - 48px)',
+                    )}
                     alt={i === 0 ? alt : ''}
                     aria-hidden={i === 0 ? undefined : true}
                     width={1200}
