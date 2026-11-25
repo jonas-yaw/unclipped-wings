@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasSlug;
+use Database\Factories\StoryFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Story extends Model
 {
-    use HasSlug;
+    /** @use HasFactory<StoryFactory> */
+    use HasFactory, HasSlug;
 
     protected $fillable = [
         'title',
@@ -43,5 +46,12 @@ class Story extends Model
         $query->where('is_published', true)
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now());
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->is_published
+            && $this->published_at !== null
+            && $this->published_at->lte(now());
     }
 }

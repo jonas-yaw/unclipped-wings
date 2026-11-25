@@ -1,0 +1,84 @@
+import Container from '@/components/site/container';
+import Icon from '@/components/site/icon';
+import PageHeader from '@/components/site/page-header';
+import ProgrammeCard from '@/components/site/programme-card';
+import SiteLayout from '@/layouts/site-layout';
+import { cn } from '@/lib/utils';
+import type { Activity, Programme } from '@/types/site';
+
+type Props = {
+    content: {
+        title: string;
+        intro: string;
+        activities_heading: string;
+        closing: string;
+    };
+    programmes: Programme[];
+    activities: Activity[];
+};
+
+const chipTints = ['bg-blush', 'bg-sand', 'bg-blue-tint', 'bg-sage-pale'];
+
+export default function Programmes({ content, programmes, activities }: Props) {
+    return (
+        <SiteLayout
+            title={content.title}
+            description={content.intro}
+            header={<PageHeader title={content.title} active="programmes" />}
+        >
+            <Container className="pt-6">
+                <p className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-[1.6] md:mb-[72px] md:text-[22px]">
+                    {content.intro}
+                </p>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-7">
+                    {programmes.map((programme) => (
+                        <ProgrammeCard
+                            key={programme.id}
+                            programme={programme}
+                        />
+                    ))}
+                </div>
+            </Container>
+
+            <Container className="pt-24 md:pt-[120px]">
+                <div className="rounded-[36px] bg-sage-light px-6 py-12 md:px-14 md:py-16">
+                    <h2 className="mb-8 font-serif text-[38px] leading-[1.1] tracking-[-0.01em] md:mb-10 md:text-5xl">
+                        {content.activities_heading}
+                    </h2>
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
+                        {activities.map((activity, i) => (
+                            <article
+                                key={activity.id}
+                                className="flex gap-5 rounded-3xl bg-white p-6 md:p-8"
+                            >
+                                <span
+                                    className={cn(
+                                        'flex size-[52px] shrink-0 items-center justify-center rounded-full text-green',
+                                        chipTints[i % chipTints.length],
+                                    )}
+                                >
+                                    <Icon
+                                        name={activity.icon}
+                                        size={22}
+                                        strokeWidth={1.6}
+                                    />
+                                </span>
+                                <div>
+                                    <h3 className="text-lg font-semibold">
+                                        {activity.title}
+                                    </h3>
+                                    <p className="mt-2 text-base leading-[1.7] text-teal-muted">
+                                        {activity.description}
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                    <p className="mt-10 font-serif text-[22px] leading-[1.35] italic md:mt-12 md:text-[26px]">
+                        {content.closing}
+                    </p>
+                </div>
+            </Container>
+        </SiteLayout>
+    );
+}

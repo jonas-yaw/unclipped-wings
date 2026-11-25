@@ -148,6 +148,9 @@ return [
 
     'stories' => [
         'title' => 'Our stories',
+        // Link labels from prompts/phase-05-programmes-stories.md.
+        'share' => 'Share',
+        'back' => 'All stories',
     ],
 
     'contact' => [

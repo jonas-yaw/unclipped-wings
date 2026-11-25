@@ -25,3 +25,30 @@ export type SiteShared = {
         copyright: string;
     };
 };
+
+export type Programme = {
+    id: number;
+    title: string;
+    slug: string;
+    description: string;
+    image_url: string | null;
+    image_position: string;
+};
+
+export type Activity = {
+    id: number;
+    title: string;
+    description: string;
+    icon: 'chat' | 'gift' | 'heart' | 'people';
+};
+
+export type Story = {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string;
+    paragraphs: string[];
+    privacy_note: string;
+    tint: 'blush' | 'sage' | 'sand' | 'blue';
+    published_at: string | null;
+};
