@@ -1,9 +1,9 @@
 import Badge from '@/components/ui/badge';
 
-export type StoryStatus = 'published' | 'scheduled' | 'draft';
+export type Status = 'published' | 'scheduled' | 'draft';
 
 const labels: Record<
-    StoryStatus,
+    Status,
     { label: string; tone: 'green' | 'blue' | 'neutral' }
 > = {
     published: { label: 'Published', tone: 'green' },
@@ -11,6 +11,6 @@ const labels: Record<
     draft: { label: 'Draft', tone: 'neutral' },
 };
 
-export default function StoryStatusBadge({ status }: { status: StoryStatus }) {
+export default function StatusBadge({ status }: { status: Status }) {
     return <Badge tone={labels[status].tone}>{labels[status].label}</Badge>;
 }

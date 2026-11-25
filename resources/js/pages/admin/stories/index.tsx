@@ -1,13 +1,14 @@
-import { Link, router } from '@inertiajs/react';
-import { useState } from 'react';
-import type { StoryStatus } from '@/components/admin/story-status';
-import StoryStatusBadge from '@/components/admin/story-status';
-import Icon from '@/components/site/icon';
+import { Link } from '@inertiajs/react';
+import MoveButtons from '@/components/admin/move-buttons';
+import RowActions from '@/components/admin/row-actions';
+import type { Status } from '@/components/admin/status-badge';
+import StatusBadge from '@/components/admin/status-badge';
 import Button from '@/components/ui/button';
 import ConfirmDialog from '@/components/ui/confirm-dialog';
 import DataTable from '@/components/ui/data-table';
 import PageTitle from '@/components/ui/page-title';
 import SearchInput from '@/components/ui/search-input';
+import { useDelete } from '@/hooks/use-delete';
 import AdminLayout from '@/layouts/admin-layout';
 import { formatDate } from '@/lib/format';
 import type { Paginated } from '@/types/admin';
@@ -16,7 +17,7 @@ type Row = {
     id: number;
     title: string;
     slug: string;
-    status: StoryStatus;
+    status: Status;
     published_at: string | null;
     is_first: boolean;
     is_last: boolean;
@@ -28,30 +29,7 @@ type Props = {
 };
 
 export default function StoriesIndex({ stories, filters }: Props) {
-    const [deleting, setDeleting] = useState<Row | null>(null);
-    const [processing, setProcessing] = useState(false);
-
-    const move = (row: Row, direction: 'up' | 'down') =>
-        router.post(
-            `/admin/stories/${row.id}/move`,
-            { direction },
-            { preserveScroll: true, preserveState: true },
-        );
-
-    const destroy = () => {
-        if (!deleting) {
-            return;
-        }
-
-        router.delete(`/admin/stories/${deleting.id}`, {
-            preserveScroll: true,
-            onStart: () => setProcessing(true),
-            onFinish: () => {
-                setProcessing(false);
-                setDeleting(null);
-            },
-        });
-    };
+    const deleting = useDelete<Row>((row) => `/admin/stories/${row.id}`);
 
     return (
         <AdminLayout title="Stories">
@@ -96,7 +74,7 @@ export default function StoriesIndex({ stories, filters }: Props) {
                     {
                         key: 'status',
                         header: 'Status',
-                        cell: (row) => <StoryStatusBadge status={row.status} />,
+                        cell: (row) => <StatusBadge status={row.status} />,
                     },
                     {
                         key: 'published',
@@ -108,30 +86,12 @@ export default function StoriesIndex({ stories, filters }: Props) {
                         key: 'order',
                         header: 'Order',
                         cell: (row) => (
-                            <div className="flex gap-1">
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    disabled={row.is_first}
-                                    onClick={() => move(row, 'up')}
-                                >
-                                    <Icon name="chevron-up" size={18} />
-                                    <span className="sr-only">
-                                        Move up: {row.title}
-                                    </span>
-                                </Button>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    disabled={row.is_last}
-                                    onClick={() => move(row, 'down')}
-                                >
-                                    <Icon name="chevron-down" size={18} />
-                                    <span className="sr-only">
-                                        Move down: {row.title}
-                                    </span>
-                                </Button>
-                            </div>
+                            <MoveButtons
+                                url={`/admin/stories/${row.id}/move`}
+                                label={row.title}
+                                isFirst={row.is_first}
+                                isLast={row.is_last}
+                            />
                         ),
                     },
                     {
@@ -139,62 +99,33 @@ export default function StoriesIndex({ stories, filters }: Props) {
                         header: 'Actions',
                         className: 'text-right',
                         cell: (row) => (
-                            <div className="flex justify-end gap-1">
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    href={`/admin/stories/${row.id}/edit`}
-                                >
-                                    <Icon name="edit" size={18} />
-                                    <span className="sr-only">
-                                        Edit: {row.title}
-                                    </span>
-                                </Button>
-                                {row.status === 'published' && (
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        href={`/stories/${row.slug}`}
-                                        external
-                                        target="_blank"
-                                        rel="noopener"
-                                    >
-                                        <Icon name="external" size={18} />
-                                        <span className="sr-only">
-                                            View on site: {row.title} (opens in
-                                            a new tab)
-                                        </span>
-                                    </Button>
-                                )}
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    onClick={() => setDeleting(row)}
-                                    className="text-danger"
-                                >
-                                    <Icon name="trash" size={18} />
-                                    <span className="sr-only">
-                                        Delete: {row.title}
-                                    </span>
-                                </Button>
-                            </div>
+                            <RowActions
+                                label={row.title}
+                                editUrl={`/admin/stories/${row.id}/edit`}
+                                viewUrl={
+                                    row.status === 'published'
+                                        ? `/stories/${row.slug}`
+                                        : undefined
+                                }
+                                onDelete={() => deleting.ask(row)}
+                            />
                         ),
                     },
                 ]}
             />
 
             <ConfirmDialog
-                open={deleting !== null}
+                open={deleting.item !== null}
                 title="Delete this story?"
                 description={
-                    deleting
-                        ? `“${deleting.title}” will be removed from the site. This cannot be undone.`
+                    deleting.item
+                        ? `“${deleting.item.title}” will be removed from the site. This cannot be undone.`
                         : undefined
                 }
                 confirmLabel="Delete story"
-                processing={processing}
-                onConfirm={destroy}
-                onClose={() => setDeleting(null)}
+                processing={deleting.processing}
+                onConfirm={deleting.confirm}
+                onClose={deleting.cancel}
             />
         </AdminLayout>
     );

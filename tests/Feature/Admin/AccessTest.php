@@ -6,7 +6,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 
 it('redirects guests to the login page', function (string $url) {
     $this->get($url)->assertRedirect(route('login'));
-})->with(['/admin', '/admin/stories', '/admin/stories/create']);
+})->with(['/admin', '/admin/stories', '/admin/programmes', '/admin/activities', '/admin/messages', '/admin/settings', '/admin/users']);
 
 it('forbids users who are not admins', function () {
     $this->actingAs(User::factory()->create())

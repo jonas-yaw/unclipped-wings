@@ -56,7 +56,8 @@ class Programme extends Model
                 return $this->image;
             }
 
-            return Storage::disk('public')->url($this->image);
+            // Root-relative, so it works on any host (APP_URL may differ locally).
+            return parse_url(Storage::disk('public')->url($this->image), PHP_URL_PATH);
         });
     }
 }

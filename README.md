@@ -24,6 +24,16 @@ Everything Claude Code needs to build the Unclipped Wings website and admin, one
 
 Why one phase per session: each phase is small and self-contained, so Claude Code only reads the files that phase needs. That keeps token use low and makes each step easy to review. Every phase ends with a short report and a git commit, so you can always roll back.
 
+## Running locally
+
+```
+composer install && npm install
+cp .env.example .env && php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link   # serves admin uploads (programme images) from /storage
+composer run dev
+```
+
 ## Phases
 
 | # | Phase | Result |

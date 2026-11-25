@@ -6,11 +6,14 @@ type Props = {
     value: string;
     label: string;
     url: string;
+    /** Other query values to keep, e.g. an active filter. */
+    params?: Record<string, string>;
 };
 
-export default function SearchInput({ value, label, url }: Props) {
+export default function SearchInput({ value, label, url, params }: Props) {
     const [query, setQuery] = useState(value);
     const first = useRef(true);
+    const paramsKey = JSON.stringify(params ?? {});
 
     useEffect(() => {
         if (first.current) {
@@ -22,13 +25,16 @@ export default function SearchInput({ value, label, url }: Props) {
         const timer = window.setTimeout(() => {
             router.get(
                 url,
-                query ? { search: query } : {},
+                {
+                    ...(JSON.parse(paramsKey) as Record<string, string>),
+                    ...(query ? { search: query } : {}),
+                },
                 { preserveState: true, preserveScroll: true, replace: true },
             );
         }, 300);
 
         return () => window.clearTimeout(timer);
-    }, [query, url]);
+    }, [query, url, paramsKey]);
 
     return (
         <div className="relative w-full max-w-xs">

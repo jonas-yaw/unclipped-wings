@@ -1,6 +1,6 @@
+import type { Status } from '@/components/admin/status-badge';
 import type { StoryFormData } from '@/components/admin/story-form';
 import StoryForm from '@/components/admin/story-form';
-import type { StoryStatus } from '@/components/admin/story-status';
 import Icon from '@/components/site/icon';
 import Button from '@/components/ui/button';
 import PageTitle from '@/components/ui/page-title';
@@ -10,7 +10,7 @@ type Props = {
     story: Omit<StoryFormData, 'published_at'> & {
         id: number;
         published_at: string | null;
-        status: StoryStatus;
+        status: Status;
     };
 };
 

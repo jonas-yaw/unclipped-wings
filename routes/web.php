@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\StoryController as AdminStoryController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\PageController;
@@ -24,9 +29,19 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('stories', AdminStoryController::class)->except('show');
     Route::post('stories/{story}/move', [AdminStoryController::class, 'move'])->name('stories.move');
-});
 
-// Temporary component review page. Remove in phase 08.
-if (app()->environment('local')) {
-    Route::inertia('/_kit', 'site/kit')->name('kit');
-}
+    Route::resource('programmes', AdminProgrammeController::class)->except('show');
+    Route::post('programmes/{programme}/move', [AdminProgrammeController::class, 'move'])->name('programmes.move');
+
+    Route::resource('activities', ActivityController::class)->except('show');
+    Route::post('activities/{activity}/move', [ActivityController::class, 'move'])->name('activities.move');
+
+    Route::delete('messages', [MessageController::class, 'bulkDestroy'])->name('messages.bulk-destroy');
+    Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
+    Route::post('messages/{message}/unread', [MessageController::class, 'unread'])->name('messages.unread');
+
+    Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+
+    Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
+});
