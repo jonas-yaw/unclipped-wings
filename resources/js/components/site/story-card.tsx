@@ -37,7 +37,7 @@ export default function StoryCard({
                 {shareLabel && (
                     <Link
                         href={`/stories/${story.slug}`}
-                        className="-ml-1 inline-flex min-h-11 items-center gap-2 self-start px-1 text-[15px] font-semibold text-green hover:text-teal"
+                        className="-ml-1 inline-flex min-h-11 items-center gap-2 self-start px-1 text-[15px] font-semibold text-green-dark hover:text-teal"
                     >
                         {shareLabel}
                         <span className="sr-only">: {story.title}</span>

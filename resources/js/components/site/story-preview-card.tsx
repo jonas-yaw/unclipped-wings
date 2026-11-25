@@ -34,7 +34,7 @@ export default function StoryPreviewCard({
             <span className="grow text-base leading-[1.7]">
                 {story.excerpt}
             </span>
-            <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-green">
+            <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-green-dark">
                 {linkLabel}
                 <Icon name="arrow-right" size={16} strokeWidth={2} />
             </span>

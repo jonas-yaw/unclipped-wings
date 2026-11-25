@@ -25,7 +25,7 @@ export default function Story({ content, story }: Props) {
             <div className="mx-auto max-w-[908px] px-6 pt-10 md:pt-16">
                 <Link
                     href="/stories"
-                    className="-ml-1 inline-flex min-h-11 items-center gap-2 px-1 text-[15px] font-semibold text-green hover:text-teal"
+                    className="-ml-1 inline-flex min-h-11 items-center gap-2 px-1 text-[15px] font-semibold text-green-dark hover:text-teal"
                 >
                     <Icon name="arrow-left" size={16} strokeWidth={2} />
                     {content.back}

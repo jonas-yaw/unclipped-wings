@@ -2,56 +2,122 @@
     "/images/brand/logo-light.png": {
         "width": 1200,
         "height": 596,
-        "widths": [240, 480, 800, 1200]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1200
+        ]
     },
     "/images/brand/logo.png": {
         "width": 1200,
         "height": 596,
-        "widths": [240, 480, 800, 1200]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1200
+        ]
     },
     "/images/collage-portrait-bw.jpg": {
         "width": 900,
         "height": 1350,
-        "widths": [240, 480, 800, 900]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            900
+        ]
     },
     "/images/collage-selfie.jpg": {
         "width": 1400,
         "height": 933,
-        "widths": [240, 480, 800, 1200, 1400]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1200,
+            1400
+        ]
     },
     "/images/collage-women-group.jpg": {
         "width": 1400,
         "height": 933,
-        "widths": [240, 480, 800, 1200, 1400]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1200,
+            1400
+        ]
     },
     "/images/focus-community.jpg": {
         "width": 1000,
         "height": 667,
-        "widths": [240, 480, 800, 1000]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1000
+        ]
     },
     "/images/focus-families.jpg": {
         "width": 800,
         "height": 1199,
-        "widths": [240, 480, 800]
+        "widths": [
+            240,
+            480,
+            640,
+            800
+        ]
     },
     "/images/focus-mothers.jpg": {
         "width": 800,
         "height": 1200,
-        "widths": [240, 480, 800]
+        "widths": [
+            240,
+            480,
+            640,
+            800
+        ]
     },
     "/images/focus-partners.jpg": {
         "width": 1000,
         "height": 659,
-        "widths": [240, 480, 800, 1000]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1000
+        ]
     },
     "/images/hero-woman.jpg": {
         "width": 1200,
         "height": 1200,
-        "widths": [240, 480, 800, 1200]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1200
+        ]
     },
     "/images/og-default.jpg": {
         "width": 1200,
         "height": 630,
-        "widths": [240, 480, 800, 1200]
+        "widths": [
+            240,
+            480,
+            640,
+            800,
+            1200
+        ]
     }
 }

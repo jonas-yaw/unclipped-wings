@@ -20,7 +20,7 @@ class OptimiseImages extends Command
 
     protected $description = 'Generate responsive WebP images, the srcset manifest and the share image';
 
-    private const WIDTHS = [240, 480, 800, 1200];
+    private const WIDTHS = [240, 480, 640, 800, 1200];
 
     private const OUTPUT = 'images/optimised';
 
@@ -50,7 +50,7 @@ class OptimiseImages extends Command
                 $resized = imagescale($image, $width, -1, IMG_BICUBIC);
                 imagealphablending($resized, false);
                 imagesavealpha($resized, true);
-                imagewebp($resized, public_path(self::OUTPUT."/{$name}-{$width}.webp"), 78);
+                imagewebp($resized, public_path(self::OUTPUT."/{$name}-{$width}.webp"), 74);
             }
 
             $manifest['/'.str_replace(public_path().'/', '', $source)] = [
