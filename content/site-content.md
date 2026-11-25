@@ -94,6 +94,12 @@ Source: the client's document + approved design. Use verbatim. British spelling.
 2. **Mentorship** — Encouraging personal growth, confidence and empowerment through guidance and meaningful connections. *(image: collage-selfie.jpg, 50% 45%)*
 3. **Community care and outreach** — Providing practical assistance and essential supplies to individuals and families in need. *(image: focus-community.jpg, 45% 70%)*
 
+**The Golden Wings Initiative:**
+- The Golden Wings Initiative is a programme within Unclipped Wings that supports older women experiencing isolation, loneliness, or abandonment.
+- The initiative grew out of our efforts to identify individuals in the community who could benefit from support. During this process, we recognised an unmet need among older women, particularly those experiencing social isolation or living without nearby family support.
+- In response, Golden Wings was created to provide companionship, encourage community connection, and offer compassionate support that helps older women feel seen, valued, respected, and part of a caring community.
+- **Belief (statement):** Our belief is simple: no one should feel forgotten, regardless of their age or circumstances.
+
 **Our activities:**
 - **Counselling and mentorship** — Individual support for men and women. *(icon: chat)*
 - **October community outreach** — Distribution of essential food and household supplies to community members. *(icon: gift)*

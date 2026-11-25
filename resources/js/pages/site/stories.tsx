@@ -30,6 +30,7 @@ export default function Stories({ content, stories }: Props) {
                     />
                 ))}
             </Container>
+            <div aria-hidden="true" className="h-[88px] md:h-[140px]" />
         </SiteLayout>
     );
 }

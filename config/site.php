@@ -142,6 +142,15 @@ return [
     'programmes' => [
         'title' => 'Our programmes',
         'intro' => 'At Unclipped Wings, we are committed to providing meaningful support through initiatives that promote emotional wellbeing, personal growth and community connection.',
+        'golden_wings' => [
+            'title' => 'The Golden Wings Initiative',
+            'paragraphs' => [
+                'The Golden Wings Initiative is a programme within Unclipped Wings that supports older women experiencing isolation, loneliness, or abandonment.',
+                'The initiative grew out of our efforts to identify individuals in the community who could benefit from support. During this process, we recognised an unmet need among older women, particularly those experiencing social isolation or living without nearby family support.',
+                'In response, Golden Wings was created to provide companionship, encourage community connection, and offer compassionate support that helps older women feel seen, valued, respected, and part of a caring community.',
+            ],
+            'belief' => 'Our belief is simple: no one should feel forgotten, regardless of their age or circumstances.',
+        ],
         'activities_heading' => 'Our activities',
         'closing' => 'We believe that every act of support, no matter how small, can make a meaningful difference.',
     ],

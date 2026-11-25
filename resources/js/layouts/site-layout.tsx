@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import BackToTop from '@/components/site/back-to-top';
 import Footer from '@/components/site/footer';
 import Seo from '@/components/site/seo';
 
@@ -41,6 +42,7 @@ export default function SiteLayout({
                 {children}
             </main>
             <Footer showCta={showCta} />
+            <BackToTop />
         </>
     );
 }

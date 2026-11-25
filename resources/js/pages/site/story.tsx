@@ -32,6 +32,7 @@ export default function Story({ content, story }: Props) {
                 </Link>
                 <StoryCard story={story} headingLevel="h1" className="mt-6" />
             </div>
+            <div aria-hidden="true" className="h-[88px] md:h-[140px]" />
         </SiteLayout>
     );
 }

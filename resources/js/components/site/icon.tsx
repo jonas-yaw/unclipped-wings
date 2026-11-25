@@ -36,6 +36,7 @@ const strokeIcons = {
     ),
     'arrow-right': <path d="M5 12h14M13 6l6 6-6 6" />,
     'arrow-left': <path d="M19 12H5M11 6l-6 6 6 6" />,
+    'arrow-up': <path d="M12 19V5M6 11l6-6 6 6" />,
     'arrow-up-right': <path d="M7 17 17 7M8 7h9v9" />,
     info: (
         <>

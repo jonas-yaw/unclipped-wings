@@ -10,6 +10,11 @@ type Props = {
     content: {
         title: string;
         intro: string;
+        golden_wings: {
+            title: string;
+            paragraphs: string[];
+            belief: string;
+        };
         activities_heading: string;
         closing: string;
     };
@@ -44,6 +49,27 @@ export default function Programmes({ content, programmes, activities }: Props) {
                         />
                     ))}
                 </div>
+            </Container>
+
+            <Container className="pt-24 md:pt-[120px]">
+                <section className="grid gap-10 rounded-[36px] bg-sand px-6 py-12 md:grid-cols-2 md:gap-16 md:px-14 md:py-16">
+                    <div className="flex flex-col gap-6">
+                        <span className="flex size-[52px] items-center justify-center rounded-full bg-white text-green">
+                            <Icon name="heart" size={22} strokeWidth={1.6} />
+                        </span>
+                        <h2 className="font-serif text-[38px] leading-[1.1] tracking-[-0.01em] md:text-5xl">
+                            {content.golden_wings.title}
+                        </h2>
+                        <p className="font-serif text-[22px] leading-[1.35] italic md:text-[26px]">
+                            {content.golden_wings.belief}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-5 text-[17px] leading-[1.75]">
+                        {content.golden_wings.paragraphs.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                        ))}
+                    </div>
+                </section>
             </Container>
 
             <Container className="pt-24 md:pt-[120px]">
@@ -85,6 +111,7 @@ export default function Programmes({ content, programmes, activities }: Props) {
                     </p>
                 </div>
             </Container>
+            <div aria-hidden="true" className="h-[88px] md:h-[140px]" />
         </SiteLayout>
     );
 }
