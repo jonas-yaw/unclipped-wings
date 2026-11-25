@@ -13,9 +13,15 @@ export default function Stories({ content, stories }: Props) {
     return (
         <SiteLayout
             title={content.title}
-            header={<PageHeader title={content.title} active="stories" />}
+            header={
+                <PageHeader
+                    title={content.title}
+                    active="stories"
+                    className="pb-10 md:pb-16"
+                />
+            }
         >
-            <Container className="flex flex-col gap-8 pt-6 md:pt-[120px]">
+            <Container className="flex flex-col gap-8">
                 {stories.map((story) => (
                     <StoryCard
                         key={story.id}

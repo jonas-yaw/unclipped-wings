@@ -24,9 +24,15 @@ export default function Programmes({ content, programmes, activities }: Props) {
         <SiteLayout
             title={content.title}
             description={content.intro}
-            header={<PageHeader title={content.title} active="programmes" />}
+            header={
+                <PageHeader
+                    title={content.title}
+                    active="programmes"
+                    className="pb-10 md:pb-16"
+                />
+            }
         >
-            <Container className="pt-6">
+            <Container>
                 <p className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-[1.6] md:mb-[72px] md:text-[22px]">
                     {content.intro}
                 </p>
