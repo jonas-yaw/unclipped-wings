@@ -89,13 +89,14 @@ return [
         'intro' => 'An inclusive advocacy and community support initiative founded on the belief that everyone deserves compassion, understanding, dignity and access to meaningful support.',
         'who_we_are' => 'We recognise that strong, supportive communities are built when individuals feel valued, heard and empowered. Yet, many people face circumstances that leave them feeling overlooked, misunderstood or disconnected, often without the guidance, encouragement or support systems they need.',
         'pillars' => [
-            ['title' => 'Our mission', 'text' => 'To empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.'],
-            ['title' => 'Our vision', 'text' => 'A society where every individual, regardless of gender, age or circumstance, has access to support, dignity, understanding and opportunities to thrive.'],
-            ['title' => 'Our approach', 'text' => 'Rooted in creating meaningful connections, encouraging open conversations, challenging stigma and promoting a greater understanding of the experiences people face throughout life.'],
+            ['title' => 'Our mission', 'text' => 'To empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.', 'theme' => 'light', 'image' => '/images/collage-selfie.jpg', 'position' => '50% 45%', 'alt' => 'Three friends smiling together outdoors'],
+            ['title' => 'Our vision', 'text' => 'A society where every individual, regardless of gender, age or circumstance, has access to support, dignity, understanding and opportunities to thrive.', 'theme' => 'dark', 'image' => '/images/focus-families.jpg', 'position' => '50% 45%', 'alt' => 'A family sharing a group hug'],
+            ['title' => 'Our approach', 'text' => 'Rooted in creating meaningful connections, encouraging open conversations, challenging stigma and promoting a greater understanding of the experiences people face throughout life.', 'theme' => 'light', 'image' => '/images/focus-community.jpg', 'position' => '45% 72%', 'alt' => 'A woman speaking to a seated community group under a tree'],
         ],
         'values_heading' => 'Our values',
         'values_text' => 'At Unclipped Wings, we are committed to fostering a culture of compassion, inclusion and collective responsibility. We believe in the power of human connection, the importance of raising awareness and the positive impact that education, mentorship and community engagement can have on individuals and society.',
         'values_button' => ['label' => 'Talk to us', 'href' => '/contact'],
+        'portrait' => ['src' => '/images/collage-portrait-bw.jpg', 'alt' => 'A smiling woman in a headwrap'],
         'cta_tile' => [
             'heading' => 'You are not alone',
             'link' => ['label' => 'Reach out to us', 'href' => '/contact'],
@@ -107,12 +108,12 @@ return [
     ],
 
     'values' => [
-        ['title' => 'Compassion', 'text' => 'Approaching every individual with empathy, kindness and understanding.', 'icon' => 'heart'],
-        ['title' => 'Dignity', 'text' => 'Respecting the worth, experiences and rights of every person.', 'icon' => 'shield'],
-        ['title' => 'Empowerment', 'text' => 'Encouraging individuals to recognise their strengths, build confidence and realise their potential.', 'icon' => 'leaf'],
-        ['title' => 'Inclusion', 'text' => 'Creating welcoming and supportive environments where everyone feels respected, accepted and valued.', 'icon' => 'people'],
-        ['title' => 'Advocacy', 'text' => 'Challenging stigma, raising awareness and promoting positive social change.', 'icon' => 'megaphone'],
-        ['title' => 'Community', 'text' => 'Building meaningful connections and encouraging collective responsibility, understanding and support.', 'icon' => 'home'],
+        ['title' => 'Compassion', 'text' => 'Approaching every individual with empathy, kindness and understanding.', 'icon' => 'heart', 'tint' => 'blush', 'border' => 'blush', 'chip' => 'white'],
+        ['title' => 'Dignity', 'text' => 'Respecting the worth, experiences and rights of every person.', 'icon' => 'shield', 'tint' => 'white', 'border' => 'sand', 'chip' => 'sage-light'],
+        ['title' => 'Empowerment', 'text' => 'Encouraging individuals to recognise their strengths, build confidence and realise their potential.', 'icon' => 'leaf', 'tint' => 'sage-light', 'border' => 'sage-light', 'chip' => 'white'],
+        ['title' => 'Inclusion', 'text' => 'Creating welcoming and supportive environments where everyone feels respected, accepted and valued.', 'icon' => 'people', 'tint' => 'blue-tint', 'border' => 'blue-tint', 'chip' => 'white'],
+        ['title' => 'Advocacy', 'text' => 'Challenging stigma, raising awareness and promoting positive social change.', 'icon' => 'megaphone', 'tint' => 'white', 'border' => 'sand', 'chip' => 'blush'],
+        ['title' => 'Community', 'text' => 'Building meaningful connections and encouraging collective responsibility, understanding and support.', 'icon' => 'home', 'tint' => 'sand', 'border' => 'sand', 'chip' => 'white'],
     ],
 
     'focus' => [
@@ -123,11 +124,12 @@ return [
             'heading' => 'Where we focus',
             'text' => 'Our focus is on promoting mental and emotional wellbeing, strengthening families and support networks, addressing social isolation, and helping individuals rediscover their confidence, resilience and sense of purpose.',
         ],
+        'image' => ['src' => '/images/focus-mothers.jpg', 'alt' => 'Three women of different generations smiling together'],
         'areas' => [
-            'Mental and emotional wellbeing',
-            'Families and support networks',
-            'Addressing social isolation',
-            'Confidence, resilience and purpose',
+            ['title' => 'Mental and emotional wellbeing', 'tint' => 'blush', 'icon' => 'heart'],
+            ['title' => 'Families and support networks', 'tint' => 'white', 'icon' => 'home'],
+            ['title' => 'Addressing social isolation', 'tint' => 'blue-tint', 'icon' => 'people'],
+            ['title' => 'Confidence, resilience and purpose', 'tint' => 'sand', 'icon' => 'leaf'],
         ],
         'closing' => [
             'statement' => 'We believe no one should have to navigate life’s most challenging moments alone.',
