@@ -8,6 +8,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             settings: SiteSettings;
             site: SiteShared;
+            flash: { success: boolean; error: boolean };
             currentRoute: string | null;
             [key: string]: unknown;
         };

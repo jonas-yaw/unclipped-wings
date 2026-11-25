@@ -52,6 +52,10 @@ class HandleInertiaRequests extends Middleware
                     'copyright' => str_replace(':year', (string) now()->year, config('site.footer.copyright')),
                 ],
             ],
+            'flash' => [
+                'success' => fn () => (bool) $request->session()->get('success'),
+                'error' => fn () => (bool) $request->session()->get('error'),
+            ],
             'currentRoute' => fn () => $request->route()?->getName(),
             'auth' => [
                 'user' => $request->user(),
