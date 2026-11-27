@@ -94,13 +94,13 @@ export default function Hero({ heading, text, primary, secondary }: Props) {
                         >
                             {primary.label}
                         </Button>
-                        <Button
+                        {/* <Button
                             href={secondary.href}
                             variant="outline"
                             className="min-h-[52px] px-7 font-medium"
                         >
                             {secondary.label}
-                        </Button>
+                        </Button> */}
                     </div>
                 </div>
 
