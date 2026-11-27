@@ -5,7 +5,7 @@ Domain is registered at **Namecheap**; the app is hosted on a **small VPS** (Dig
 ## Server
 
 - Nginx, PHP 8.3-FPM, MySQL 8, Node 20 (for building assets and running Inertia SSR), Composer, Supervisor, Certbot.
-- Document root: `/var/www/unclippedwings/current/public`.
+- Document root: `/var/www/unclipped-wings/public`.
 
 ## Environment (`.env` production)
 
@@ -24,7 +24,7 @@ ADMIN_PASSWORD=...
 
 ## Deploy steps
 
-`./deploy.sh` (in the project root) runs these steps with maintenance mode, `set -euo pipefail` and a queue restart. Run it from `/var/www/unclippedwings/current` as the deploy user.
+`./deploy.sh` (in the project root) runs these steps with maintenance mode, `set -euo pipefail` and a queue restart. Run it from `/var/www/unclipped-wings` as the deploy user.
 
 ```
 composer install --no-dev --optimize-autoloader
@@ -44,7 +44,7 @@ Ready-made config files, with this app's paths:
 
 ```
 [program:unclippedwings-ssr]
-command=php /var/www/unclippedwings/current/artisan inertia:start-ssr
+command=php /var/www/unclipped-wings/artisan inertia:start-ssr
 autostart=true
 autorestart=true
 user=www-data

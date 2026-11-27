@@ -3,14 +3,15 @@
 # Deploy Unclipped Wings on the production server (docs/05-deployment.md).
 # Run from the app directory as the deploy user:
 #
-#   cd /var/www/unclippedwings/current && ./deploy.sh
+#   cd /var/www/unclipped-wings && ./deploy.sh
 #
 # Safe to run repeatedly. The site shows the maintenance page while it runs
 # and comes back up even if a step fails.
 
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/var/www/unclippedwings/current}"
+# Defaults to the folder this script lives in.
+APP_DIR="${APP_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 BRANCH="${BRANCH:-main}"
 
 cd "$APP_DIR"

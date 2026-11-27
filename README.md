@@ -70,7 +70,7 @@ Programme images uploaded in the admin are stored in `storage/app/public/program
 See `docs/05-deployment.md`. In short: a small DigitalOcean droplet with Nginx, PHP-FPM, MySQL, Node and Supervisor.
 
 - First deploy: set up `.env`, run `./deploy.sh`, then `php artisan db:seed --force` once.
-- Later deploys: `./deploy.sh` from `/var/www/unclippedwings/current`.
+- Later deploys: `./deploy.sh` from `/var/www/unclipped-wings`.
 - Server config: `docs/nginx/` and `docs/supervisor/`.
 
 Supervisor must keep both the SSR process and the queue worker running.
