@@ -47,6 +47,16 @@ echo "→ Caches"
 php artisan optimize:clear
 php artisan optimize
 
+echo "→ Permissions"
+# PHP-FPM runs as www-data and must be able to write logs, sessions and caches.
+if [ "$(id -u)" -eq 0 ]; then
+    chown -R www-data:www-data storage bootstrap/cache
+elif sudo -n true 2>/dev/null; then
+    sudo chown -R www-data:www-data storage bootstrap/cache
+else
+    echo "  Skipped: run as root or with passwordless sudo to set www-data ownership." >&2
+fi
+
 echo "→ Restarting workers"
 # Supervisor restarts both processes with the new code.
 php artisan inertia:stop-ssr || true
