@@ -158,7 +158,6 @@ return [
     'stories' => [
         'title' => 'Our stories',
         'privacy_note' => 'Shared with permission. Name withheld to protect privacy.',
-        // Link labels from prompts/phase-05-programmes-stories.md.
         'share' => 'Share',
         'back' => 'All stories',
     ],

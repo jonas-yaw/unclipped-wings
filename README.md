@@ -1,28 +1,16 @@
-# Unclipped Wings — Claude Code kickoff pack
+# Unclipped Wings
 
-Everything Claude Code needs to build the Unclipped Wings website and admin, one phase at a time.
+Website and admin for Unclipped Wings, an advocacy and community support initiative.
 
-## What's in here
+- **Public site:** Home, About, Our focus, Programmes, Stories and Contact.
+- **Admin** at `/admin`: stories, programmes, activities, contact messages, site settings and admin users.
 
-| Path | What it is |
-|---|---|
-| `CLAUDE.md` | Project rules Claude Code reads automatically at the start of every session. |
-| `prompts/` | Eleven phase prompts (`phase-00` … `phase-10`). Paste **one per session**. |
-| `docs/` | Brief, design system, page/component specs, data model, deployment, open questions. |
-| `content/site-content.md` | All approved client copy (from the client's document). Single source of truth for text. |
-| `design-reference/` | The approved design, as `.dc.html` files exported from the design canvas. Exact markup, spacing and colours. |
-| `assets/` | Logo files and all photos used in the design. |
+## Stack
 
-## How to use it
-
-1. Create an empty folder for the project, e.g. `unclipped-wings/`.
-2. Copy the **contents** of this pack into it (so `CLAUDE.md` sits at the root).
-3. Open a terminal in that folder and start Claude Code.
-4. Paste the contents of `prompts/phase-00-setup.md`. Let it finish. Review what it did.
-5. Start a **new session** (or run `/clear`) and paste the next phase prompt.
-6. Repeat until `phase-10`.
-
-Why one phase per session: each phase is small and self-contained, so Claude Code only reads the files that phase needs. That keeps token use low and makes each step easy to review. Every phase ends with a short report and a git commit, so you can always roll back.
+- Laravel 12 (PHP 8.2+), MySQL 8 in production, SQLite locally
+- Inertia 2 with React 19, TypeScript and server-side rendering
+- Tailwind CSS v4
+- Pest for tests
 
 ## Running locally
 
@@ -30,26 +18,64 @@ Why one phase per session: each phase is small and self-contained, so Claude Cod
 composer install && npm install
 cp .env.example .env && php artisan key:generate
 php artisan migrate --seed
-php artisan storage:link   # serves admin uploads (programme images) from /storage
+php artisan storage:link
 composer run dev
 ```
 
-After changing a photo in `public/images`, run `php artisan images:optimise` to rebuild the WebP versions, the srcset manifest and the share image, then commit the output.
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding to create an admin login. The site runs at http://localhost:8000 and the admin at http://localhost:8000/admin.
 
-## Phases
+`composer run dev` starts the web server, the queue worker, the log viewer and Vite together. The queue worker sends the contact-form emails.
 
-| # | Phase | Result |
-|---|---|---|
-| 00 | Setup | Laravel + Inertia (React) + Tailwind + SSR scaffold, fonts, assets in place |
-| 01 | Data layer | Migrations, models, seeders with the client's real content |
-| 02 | Design system & layout | Tokens, Nav, Footer, PageHeader, buttons, shared components |
-| 03 | Home page | Hero with pill animation, focus cards, collage, stories preview |
-| 04 | About & Our focus | Curved sage band, mission/vision/approach, values, focus areas |
-| 05 | Programmes & Stories | Slide-up programme cards, activities, story list + story page |
-| 06 | Contact | Contact page, form, saved messages, email notification, spam protection |
-| 07 | Admin foundation | Inertia admin at `/admin`: login, admin layout, dashboard, Stories management |
-| 08 | Admin resources | Programmes (image upload), Activities, Contact messages, Site settings, Admin users |
-| 09 | SEO, accessibility, performance | Meta/OG tags, sitemap, a11y pass, image optimisation, reduced motion |
-| 10 | Tests & deployment | Feature tests, production build, deploy guide for DigitalOcean/Forge |
+## Checks
 
-Before you start, skim `docs/OPEN-QUESTIONS.md` — a few things still need the client's answer. The build works without them; they're marked as placeholders.
+```
+php artisan test          # feature tests
+vendor/bin/pint           # PHP formatting
+npm run lint:check        # ESLint
+npm run format:check      # Prettier
+npm run types:check       # TypeScript
+npm run build:ssr         # client and SSR build
+```
+
+## Where things live
+
+| Path | What it is |
+|---|---|
+| `config/site.php` | Fixed site copy: headings, page text, navigation, footer, error pages |
+| `database/seeders/` | Starting content: stories, programmes, activities, settings, admin user |
+| `content/site-content.md` | The client's approved copy, the source for the two above |
+| `resources/js/pages/site/` | Public pages |
+| `resources/js/pages/admin/` | Admin pages |
+| `resources/js/components/site/` | Shared site components (nav, footer, cards, icons) |
+| `public/images/` | Photos and logo |
+| `design-reference/` | The approved design, exported from the design canvas |
+| `docs/` | Brief, design system, page specs, data model, deployment, open questions |
+
+Contact details, social links and the notification email are stored in the `settings` table and edited in the admin under Settings.
+
+## Images
+
+After adding or changing a photo in `public/images`, run:
+
+```
+php artisan images:optimise
+```
+
+This rebuilds the WebP sizes in `public/images/optimised/`, the srcset manifest in `resources/js/lib/image-manifest.json` and the share image `public/images/og-default.jpg`. Commit the output.
+
+Programme images uploaded in the admin are stored in `storage/app/public/programmes` and served from `/storage`.
+
+## Deployment
+
+See `docs/05-deployment.md`. In short: a small DigitalOcean droplet with Nginx, PHP-FPM, MySQL, Node and Supervisor.
+
+- First deploy: set up `.env`, run `./deploy.sh`, then `php artisan db:seed --force` once.
+- Later deploys: `./deploy.sh` from `/var/www/unclippedwings/current`.
+- Server config: `docs/nginx/` and `docs/supervisor/`.
+
+Supervisor must keep both the SSR process and the queue worker running.
+
+## Handover
+
+- `HANDOVER.md` is the client's guide to using the admin.
+- `docs/OPEN-QUESTIONS.md` lists content still waiting on the client.
