@@ -1,10 +1,10 @@
 # 03 — Pages and components
 
-Each page below lists its design-reference file. Open **only** the file(s) for the page you're building.
+Each page below lists its design-reference file.
 
 ## Image mapping (`/_blob/<id>` in design files → real files)
 
-Copy `assets/images/*` and `assets/brand/*` into `public/images/` in phase 00.
+The original files are in `assets/images` and `assets/brand`; the site serves copies from `public/images`.
 
 | Blob id in design file | File |
 |---|---|
@@ -34,7 +34,7 @@ Two parts:
 1. **CTA band** (green `#4A7262`, `showCta` prop, hidden on Contact): centred Newsreader 60px heading "Together, we can help everyone find their wings again.", then two contact items (white circle icon + small label "Contact us:" / "Call us anytime:" + value). Decorative doodles: blush hand-drawn circle at left, sand looped arrow at top-right. Padding `128px 24px 136px`.
 2. **Teal footer** (`#064054`): light logo (84px) + italic tagline "Rooted in strength. Rising in grace." + one-line description + light "Contact us" button · columns **Contact** (location, phone, email with icons), **Explore** (About us, Our focus, Programmes, Stories), **Focus** (see OPEN-QUESTIONS) · bottom row: © year + Instagram/Facebook circle icon links. Text `mint`, headings white.
 
-Contact details come from the `settings` table (phase 07); seed with the values in `content/site-content.md`.
+Contact details come from the `settings` table, edited in the admin under Settings; seeded with the values in `content/site-content.md`.
 
 ### `CurvedBand` — see About/Focus files
 Full-width `sage-light` section. **Top edge dips down in the middle** (ivory SVG overlay at top: `M0 0 H1440 C1080 90 360 90 0 0 Z`, height 90px). **Bottom edge arches up in the middle** (ivory SVG at bottom: `M0 48 Q720 -48 1440 48 Z`, height 48px). Both SVGs `preserveAspectRatio="none"`, width 100%. Padding `160px 24px 170px`. Children: a heading row (h2 left, paragraph right) and a card row.

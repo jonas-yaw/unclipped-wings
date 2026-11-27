@@ -5,8 +5,7 @@
 | Admin navigation
 |--------------------------------------------------------------------------
 |
-| Items whose route does not exist yet are hidden, so phase 08 only needs
-| to add the routes.
+| Items whose route does not exist are hidden.
 |
 */
 
