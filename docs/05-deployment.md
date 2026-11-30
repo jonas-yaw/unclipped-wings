@@ -1,6 +1,6 @@
 # 05 — Deployment
 
-Domain is registered at **Namecheap**; the app is hosted on a **small VPS** (DigitalOcean droplet, Ubuntu 24.04, 1–2 GB RAM). Optionally managed with **Laravel Forge**.
+Domain is registered at **GoDaddy**; the app is hosted on a **small VPS** (DigitalOcean droplet, Ubuntu 24.04, 1–2 GB RAM). Optionally managed with **Laravel Forge**.
 
 ## Server
 
@@ -54,12 +54,15 @@ stdout_logfile=/var/log/unclippedwings-ssr.log
 
 Queue worker (for contact emails) — same pattern with `php artisan queue:work --tries=3`.
 
-## DNS at Namecheap
+## DNS at GoDaddy
 
-- `A @` → droplet IP
-- `A www` → droplet IP (or `CNAME www` → `@`)
+In GoDaddy: **My Products → the domain → DNS**.
+
+- `A @` → droplet IP (replace GoDaddy's default "Parked" record).
+- `CNAME www` → `@`.
+- Remove any domain forwarding.
 - Keep the existing MX records for the mailbox.
-- Then `certbot --nginx -d unclippedwings.com -d www.unclippedwings.com`.
+- Once the domain resolves to the droplet: `certbot --nginx -d unclippedwings.com -d www.unclippedwings.com`.
 
 ## Backups
 
