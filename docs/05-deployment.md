@@ -4,7 +4,7 @@ Domain is registered at **GoDaddy**; the app is hosted on a **small VPS** (Digit
 
 ## Server
 
-- Nginx, PHP 8.3-FPM, MySQL 8, Node 20 (for building assets and running Inertia SSR), Composer, Supervisor, Certbot.
+- Nginx, PHP 8.4-FPM, MySQL 8, Node 20 (for building assets and running Inertia SSR), Composer, Supervisor, Certbot.
 - Document root: `/var/www/unclipped-wings/public`.
 
 ## Environment (`.env` production)
