@@ -20,6 +20,9 @@
         @inertiaHead
     </head>
     <body class="antialiased">
+        @if (str_starts_with($page['component'], 'site/'))
+            @include('partials.loader')
+        @endif
         @inertia
     </body>
 </html>
