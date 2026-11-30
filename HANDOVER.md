@@ -4,9 +4,9 @@ This guide covers everything you need to keep the website up to date. Changes yo
 
 ## Logging in
 
-1. Go to **https://unclippedwings.com/login**.
+1. Go to **https://unclippedwingsfoundation.org/login**.
 2. Enter your email address and password, then select **Log in**.
-3. You arrive at the admin dashboard: **https://unclippedwings.com/admin**.
+3. You arrive at the admin dashboard: **https://unclippedwingsfoundation.org/admin**.
 
 To log out, select your name in the top-right corner, then **Log out**.
 
@@ -14,7 +14,7 @@ To log out, select your name in the top-right corner, then **Log out**.
 
 ## Publishing a story
 
-**https://unclippedwings.com/admin/stories**
+**https://unclippedwingsfoundation.org/admin/stories**
 
 1. Select **New story**.
 2. Fill in:
@@ -30,7 +30,7 @@ The newest story appears first. Use the **↑ / ↓** buttons on the list to cha
 
 ## Editing a programme
 
-**https://unclippedwings.com/admin/programmes**
+**https://unclippedwingsfoundation.org/admin/programmes**
 
 1. Select the programme's title (or the pencil icon).
 2. Change the **Title** or **Description** as needed.
@@ -38,11 +38,11 @@ The newest story appears first. Use the **↑ / ↓** buttons on the list to cha
 4. If faces are cut off, change **Image position** to **Top**, **Centre** or **Bottom**.
 5. Select **Save**.
 
-Turn off **Published** to hide a programme without deleting it. **Activities** (https://unclippedwings.com/admin/activities) work the same way, with an icon instead of a photo.
+Turn off **Published** to hide a programme without deleting it. **Activities** (https://unclippedwingsfoundation.org/admin/activities) work the same way, with an icon instead of a photo.
 
 ## Updating contact details
 
-**https://unclippedwings.com/admin/settings**
+**https://unclippedwingsfoundation.org/admin/settings**
 
 Here you can change the phone number, email address, address, emergency number, Instagram and Facebook links, and the email address that receives contact-form messages. Select **Save settings** when you're done.
 
@@ -50,7 +50,7 @@ The emergency number notice on the Our focus page only appears once an emergency
 
 ## Reading messages
 
-**https://unclippedwings.com/admin/messages**
+**https://unclippedwingsfoundation.org/admin/messages**
 
 Messages sent through the Contact page arrive here, and a copy is emailed to the address in Settings. The number next to **Messages** in the menu shows how many are unread.
 
@@ -62,7 +62,7 @@ Messages sent through the Contact page arrive here, and a copy is emailed to the
 
 ## Admin users
 
-**https://unclippedwings.com/admin/users**
+**https://unclippedwingsfoundation.org/admin/users**
 
 Select **New admin user** to give someone else access. They can then reset their password with **Forgot password?**. You can remove other admins, but not yourself or the last remaining admin.
 

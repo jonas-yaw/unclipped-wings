@@ -6,16 +6,16 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(function () {
-    config(['app.url' => 'https://unclippedwings.com']);
+    config(['app.url' => 'https://unclippedwingsfoundation.org']);
 });
 
 it('shares the canonical URL and share image', function () {
     $this->get('/about')->assertInertia(fn (Assert $page) => $page
-        ->where('seo.canonical', 'https://unclippedwings.com/about')
-        ->where('seo.image', 'https://unclippedwings.com/images/og-default.jpg'));
+        ->where('seo.canonical', 'https://unclippedwingsfoundation.org/about')
+        ->where('seo.image', 'https://unclippedwingsfoundation.org/images/og-default.jpg'));
 
     $this->get('/?utm_source=x')->assertInertia(fn (Assert $page) => $page
-        ->where('seo.canonical', 'https://unclippedwings.com/'));
+        ->where('seo.canonical', 'https://unclippedwingsfoundation.org/'));
 });
 
 it('lists static pages and published stories in the sitemap', function () {
@@ -31,16 +31,16 @@ it('lists static pages and published stories in the sitemap', function () {
     $locs = $matches[1];
 
     expect($locs)->toContain(
-        'https://unclippedwings.com/',
-        'https://unclippedwings.com/about',
-        'https://unclippedwings.com/our-focus',
-        'https://unclippedwings.com/programmes',
-        'https://unclippedwings.com/stories',
-        'https://unclippedwings.com/contact',
-        'https://unclippedwings.com/stories/live-story',
+        'https://unclippedwingsfoundation.org/',
+        'https://unclippedwingsfoundation.org/about',
+        'https://unclippedwingsfoundation.org/our-focus',
+        'https://unclippedwingsfoundation.org/programmes',
+        'https://unclippedwingsfoundation.org/stories',
+        'https://unclippedwingsfoundation.org/contact',
+        'https://unclippedwingsfoundation.org/stories/live-story',
     )->not->toContain(
-        'https://unclippedwings.com/stories/draft-story',
-        'https://unclippedwings.com/stories/future-story',
+        'https://unclippedwingsfoundation.org/stories/draft-story',
+        'https://unclippedwingsfoundation.org/stories/future-story',
     );
 
     expect($response->getContent())->toContain('<lastmod>'.$published->updated_at->toAtomString().'</lastmod>');
@@ -49,7 +49,7 @@ it('lists static pages and published stories in the sitemap', function () {
 it('keeps crawlers out of the admin', function () {
     expect(file_get_contents(public_path('robots.txt')))
         ->toContain('Disallow: /admin')
-        ->toContain('Sitemap: https://unclippedwings.com/sitemap.xml');
+        ->toContain('Sitemap: https://unclippedwingsfoundation.org/sitemap.xml');
 });
 
 it('shows a friendly 404 page', function () {

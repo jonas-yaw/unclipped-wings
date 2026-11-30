@@ -13,7 +13,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 */
 
 beforeEach(function () {
-    config(['app.url' => 'https://unclippedwings.com']);
+    config(['app.url' => 'https://unclippedwingsfoundation.org']);
     $this->seed();
 });
 
@@ -22,8 +22,8 @@ it('renders every public page with SEO props', function (string $url, string $co
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component($component)
-            ->where('seo.canonical', 'https://unclippedwings.com'.($url === '/' ? '/' : $url))
-            ->where('seo.image', 'https://unclippedwings.com/images/og-default.jpg')
+            ->where('seo.canonical', 'https://unclippedwingsfoundation.org'.($url === '/' ? '/' : $url))
+            ->where('seo.image', 'https://unclippedwingsfoundation.org/images/og-default.jpg')
             ->where('site.name', 'Unclipped Wings')
             ->has('site.footer.description')
             ->has('settings.phone')
@@ -43,7 +43,7 @@ it('renders every published story', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('site/story')
             ->where('story.slug', $story->slug)
-            ->where('seo.canonical', "https://unclippedwings.com/stories/{$story->slug}")));
+            ->where('seo.canonical', "https://unclippedwingsfoundation.org/stories/{$story->slug}")));
 });
 
 it('serves the sitemap, robots file and login page', function () {

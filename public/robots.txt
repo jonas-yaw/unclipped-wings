@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin
 
-Sitemap: https://unclippedwings.com/sitemap.xml
+Sitemap: https://unclippedwingsfoundation.org/sitemap.xml

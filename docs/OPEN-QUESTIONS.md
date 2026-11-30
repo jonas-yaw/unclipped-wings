@@ -6,7 +6,7 @@ Build with the placeholder noted; these are all editable later (settings or seed
 2. **Emergency number** for the notice on Our focus — placeholder empty; hide the notice when the setting is empty.
 3. **Full address** — currently "Accra, Ghana". Confirm or keep general for privacy.
 4. **Social links** — real Instagram/Facebook URLs.
-5. **Domain** — assumed `unclippedwings.com`.
+5. **Domain** — `unclippedwingsfoundation.org` (GoDaddy). The contact email `info@unclippedwings.com` is on a different domain and the new domain has no mailbox (no MX records) — confirm the real address.
 6. **Team section** on About — not built (no photos/names supplied). Add later if provided.
 7. **Photo consent** — confirm the organisation has permission for every identifiable person in the photos used.
 8. **Story review** — health-related story content should be reviewed by the client before launch (per scope).

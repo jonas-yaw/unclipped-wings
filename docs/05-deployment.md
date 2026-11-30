@@ -12,10 +12,10 @@ Domain is registered at **GoDaddy**; the app is hosted on a **small VPS** (Digit
 ```
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://unclippedwings.com
+APP_URL=https://unclippedwingsfoundation.org
 DB_CONNECTION=mysql
 MAIL_MAILER=smtp            # hosting mailbox SMTP, or Resend/Mailgun
-MAIL_FROM_ADDRESS=info@unclippedwings.com
+MAIL_FROM_ADDRESS=info@unclippedwingsfoundation.org
 MAIL_FROM_NAME="Unclipped Wings"
 INERTIA_SSR_ENABLED=true
 ADMIN_EMAIL=...
@@ -62,7 +62,7 @@ In GoDaddy: **My Products → the domain → DNS**.
 - `CNAME www` → `@`.
 - Remove any domain forwarding.
 - Keep the existing MX records for the mailbox.
-- Once the domain resolves to the droplet: `certbot --nginx -d unclippedwings.com -d www.unclippedwings.com`.
+- Once the domain resolves to the droplet: `certbot --nginx -d unclippedwingsfoundation.org -d www.unclippedwingsfoundation.org`.
 
 ## Backups
 
