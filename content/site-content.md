@@ -8,7 +8,7 @@ Source: the client's document + approved design. Use verbatim. British spelling.
 
 - **Organisation:** Unclipped Wings
 - **Tagline:** Rooted in strength. Rising in grace.
-- **Footer description:** Empowering and supporting individuals through advocacy, education, mentorship and compassionate community engagement.
+- **Footer description:** Creating safe, supportive spaces where individuals can overcome challenges, find their voices and thrive through education, mentorship and community support.
 - **CTA band heading:** Together, we can help everyone find their wings again.
 - **CTA labels:** "Contact us:" (email) · "Call us anytime:" (phone)
 - **Phone:** +233 54 2939444
@@ -29,7 +29,7 @@ Source: the client's document + approved design. Use verbatim. British spelling.
 **Section:** Our focus — cards: Mothers · Partners · Families · Community (→ Our focus / Programmes)
 
 **Mission section heading:** Everyone deserves compassion, dignity and support.
-**Mission paragraph:** Our mission is to empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.
+**Mission paragraph:** Our mission is to create safe, supportive spaces where individuals can overcome challenges, find their voices and thrive through education, mentorship and community support.
 **Button:** About us
 
 **Section:** Our stories — "View all" link; latest 3 published stories; link text "Read her story".
@@ -43,7 +43,7 @@ Source: the client's document + approved design. Use verbatim. British spelling.
 
 **Who we are (band paragraph):** We recognise that strong, supportive communities are built when individuals feel valued, heard and empowered. Yet, many people face circumstances that leave them feeling overlooked, misunderstood or disconnected, often without the guidance, encouragement or support systems they need.
 
-**Our mission:** To empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.
+**Our mission:** To create safe, supportive spaces where individuals can overcome challenges, find their voices and thrive through education, mentorship and community support.
 
 **Our vision:** A society where every individual, regardless of gender, age or circumstance, has access to support, dignity, understanding and opportunities to thrive.
 

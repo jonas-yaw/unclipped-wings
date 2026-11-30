@@ -35,7 +35,7 @@ return [
     ],
 
     'footer' => [
-        'description' => 'Empowering and supporting individuals through advocacy, education, mentorship and compassionate community engagement.',
+        'description' => 'Creating safe, supportive spaces where individuals can overcome challenges, find their voices and thrive through education, mentorship and community support.',
         'contact_heading' => 'Contact',
         'explore_heading' => 'Explore',
         'explore' => [
@@ -67,7 +67,7 @@ return [
         ],
         'mission' => [
             'heading' => 'Everyone deserves compassion, dignity and support.',
-            'text' => 'Our mission is to empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.',
+            'text' => 'Our mission is to create safe, supportive spaces where individuals can overcome challenges, find their voices and thrive through education, mentorship and community support.',
             'button' => ['label' => 'About us', 'href' => '/about'],
         ],
         'stories' => [
@@ -89,7 +89,7 @@ return [
         'intro' => 'An inclusive advocacy and community support initiative founded on the belief that everyone deserves compassion, understanding, dignity and access to meaningful support.',
         'who_we_are' => 'We recognise that strong, supportive communities are built when individuals feel valued, heard and empowered. Yet, many people face circumstances that leave them feeling overlooked, misunderstood or disconnected, often without the guidance, encouragement or support systems they need.',
         'pillars' => [
-            ['title' => 'Our mission', 'text' => 'To empower and support individuals through advocacy, education, mentorship and compassionate community engagement, fostering dignity, resilience, connection and opportunities for personal growth.', 'theme' => 'light', 'image' => '/images/collage-selfie.jpg', 'position' => '50% 45%', 'alt' => 'Three friends smiling together outdoors'],
+            ['title' => 'Our mission', 'text' => 'To create safe, supportive spaces where individuals can overcome challenges, find their voices and thrive through education, mentorship and community support.', 'theme' => 'light', 'image' => '/images/collage-selfie.jpg', 'position' => '50% 45%', 'alt' => 'Three friends smiling together outdoors'],
             ['title' => 'Our vision', 'text' => 'A society where every individual, regardless of gender, age or circumstance, has access to support, dignity, understanding and opportunities to thrive.', 'theme' => 'dark', 'image' => '/images/focus-families.jpg', 'position' => '50% 45%', 'alt' => 'A family sharing a group hug'],
             ['title' => 'Our approach', 'text' => 'Rooted in creating meaningful connections, encouraging open conversations, challenging stigma and promoting a greater understanding of the experiences people face throughout life.', 'theme' => 'light', 'image' => '/images/focus-community.jpg', 'position' => '45% 72%', 'alt' => 'A woman speaking to a seated community group under a tree'],
         ],
