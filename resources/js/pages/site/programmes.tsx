@@ -70,22 +70,22 @@ export default function Programmes({ content, programmes, activities }: Props) {
                         {content.golden_wings.paragraphs.map((paragraph) => (
                             <p key={paragraph}>{paragraph}</p>
                         ))}
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 md:col-span-2 md:gap-6">
-                        {content.golden_wings.images.map((image) => (
-                            <img
-                                key={image.src}
-                                {...responsive(
-                                    image.src,
-                                    '(min-width: 1240px) 520px, (min-width: 768px) calc(50vw - 100px), calc(50vw - 40px)',
-                                )}
-                                alt={image.alt}
-                                loading="lazy"
-                                decoding="async"
-                                className="aspect-[4/5] w-full rounded-3xl object-cover"
-                                style={{ objectPosition: image.position }}
-                            />
-                        ))}
+                        <div className="mt-3 grid grid-cols-2 gap-4">
+                            {content.golden_wings.images.map((image) => (
+                                <img
+                                    key={image.src}
+                                    {...responsive(
+                                        image.src,
+                                        '(min-width: 1240px) 250px, (min-width: 768px) calc(25vw - 60px), calc(50vw - 40px)',
+                                    )}
+                                    alt={image.alt}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="aspect-[4/5] w-full rounded-2xl object-cover"
+                                    style={{ objectPosition: image.position }}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </section>
             </Container>
