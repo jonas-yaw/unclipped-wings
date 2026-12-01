@@ -150,6 +150,10 @@ return [
                 'In response, Golden Wings was created to provide companionship, encourage community connection, and offer compassionate support that helps older women feel seen, valued, respected, and part of a caring community.',
             ],
             'belief' => 'Our belief is simple: no one should feel forgotten, regardless of their age or circumstances.',
+            'images' => [
+                ['src' => '/images/golden-wings-clapping.jpg', 'position' => '50% 0%', 'alt' => 'An older woman smiling and clapping beside a bag of rice and a bottle of cooking oil'],
+                ['src' => '/images/golden-wings-tree.jpg', 'position' => '62% 35%', 'alt' => 'An older woman in a headwrap and glasses resting under a tree beside a bag of rice and cooking oil'],
+            ],
         ],
         'activities_heading' => 'Our activities',
         'closing' => 'We believe that every act of support, no matter how small, can make a meaningful difference.',

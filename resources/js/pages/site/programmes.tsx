@@ -3,6 +3,7 @@ import Icon from '@/components/site/icon';
 import PageHeader from '@/components/site/page-header';
 import ProgrammeCard from '@/components/site/programme-card';
 import SiteLayout from '@/layouts/site-layout';
+import { responsive } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import type { Activity, Programme } from '@/types/site';
 
@@ -14,6 +15,7 @@ type Props = {
             title: string;
             paragraphs: string[];
             belief: string;
+            images: { src: string; position: string; alt: string }[];
         };
         activities_heading: string;
         closing: string;
@@ -67,6 +69,22 @@ export default function Programmes({ content, programmes, activities }: Props) {
                     <div className="flex flex-col gap-5 text-[17px] leading-[1.75]">
                         {content.golden_wings.paragraphs.map((paragraph) => (
                             <p key={paragraph}>{paragraph}</p>
+                        ))}
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 md:col-span-2 md:gap-6">
+                        {content.golden_wings.images.map((image) => (
+                            <img
+                                key={image.src}
+                                {...responsive(
+                                    image.src,
+                                    '(min-width: 1240px) 520px, (min-width: 768px) calc(50vw - 100px), calc(50vw - 40px)',
+                                )}
+                                alt={image.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="aspect-[4/5] w-full rounded-3xl object-cover"
+                                style={{ objectPosition: image.position }}
+                            />
                         ))}
                     </div>
                 </section>

@@ -98,6 +98,24 @@
             1000
         ]
     },
+    "/images/golden-wings-clapping.jpg": {
+        "width": 540,
+        "height": 960,
+        "widths": [
+            240,
+            480,
+            540
+        ]
+    },
+    "/images/golden-wings-tree.jpg": {
+        "width": 540,
+        "height": 960,
+        "widths": [
+            240,
+            480,
+            540
+        ]
+    },
     "/images/hero-woman.jpg": {
         "width": 1200,
         "height": 1200,
